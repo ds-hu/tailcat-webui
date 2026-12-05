@@ -51,8 +51,8 @@ function isExecutable(file) {
 
 /**
  * Minimal subprocess adapter for the installer's injected runner. The
- * production path uses ctx.subprocess; this lets the smoke test exercise the
- * exact download/extract/install logic without booting a Harness profile.
+ * production path goes through the package's runtime adapter; this lets the
+ * smoke test exercise the exact download/extract/install logic without a server.
  */
 function runCommand(argv, options = {}) {
   return new Promise((resolve, reject) => {
@@ -130,7 +130,7 @@ try {
   let binary;
   if (system.status === 'found') {
     assert.equal(typeof system.path, 'string');
-    assert.notEqual(system.compatible, false, 'the preinstalled tailcat is too old for the door');
+    assert.notEqual(system.compatible, false, 'the preinstalled tailcat is too old for the local listener');
     binary = system.path;
     console.log('[installer] pre-existing tailcat detected; the managed installer must not replace it');
   } else {
@@ -147,20 +147,20 @@ try {
   }
 
   await verifySavedKey(binary, root);
-  console.log('[installer] tailcat serve accepted the local door target with a saved key');
+  console.log('[installer] tailcat serve accepted the local Unix-socket target with a saved key');
 } finally {
   fs.rmSync(root, { recursive: true, force: true });
 }
 
 /**
  * Generate a saved key at the path the Host resolves, then start a local
- * door-like listener through it. This catches key-path, go os.UserConfigDir,
+ * Unix-socket listener through it. This catches key-path, go os.UserConfigDir,
  * and serve-spec regressions that a version probe cannot.
  * @param {string} binary - installed tailcat path.
  * @param {string} root - throwaway data root.
  */
 async function verifySavedKey(binary, root) {
-  const keyName = `dsh-smoke-${process.pid}`;
+  const keyName = `tailcat-smoke-${process.pid}`;
   const keyFile = tailcatKeyPath(keyName);
   await runCommand([binary, 'genkey', '--key=' + keyName, '--fixed-region'], { timeoutMs: 120_000 });
   assert.equal(fs.existsSync(keyFile), true, `tailcat genkey did not create ${keyFile}`);
@@ -172,7 +172,7 @@ async function verifySavedKey(binary, root) {
 }
 
 /**
- * Start a local door-like listener and let the real tailcat validate/proxy to
+ * Start a local listener and let the real tailcat validate/proxy to
  * it. This catches serve-spec regressions (Unix socket vs Windows TCP) that a
  * version probe cannot.
  * @param {string} binary - installed tailcat path.
@@ -181,7 +181,7 @@ async function verifySavedKey(binary, root) {
  */
 async function verifyServe(binary, root, keyName = 'new') {
   const useSocket = process.platform !== 'win32';
-  const socketPath = path.join(root, 'door.sock');
+  const socketPath = path.join(root, 'app.sock');
   const server = net.createServer((socket) => socket.destroy());
   await new Promise((resolve, reject) => {
     server.once('error', reject);
