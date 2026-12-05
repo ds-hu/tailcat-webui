@@ -5,7 +5,6 @@ import path from 'node:path';
 import test from 'node:test';
 import {
   MANUAL_INSTALL_URL,
-  MIN_TAILCAT_VERSION,
   TAILCAT_VERSION,
   TailcatInstaller,
   parseChecksums,
@@ -138,12 +137,12 @@ test('parseChecksums accepts the upstream manifest format and ignores noise', ()
 
 test('versionAtLeast enforces the documented minimum', () => {
   assert.deepEqual(versionParts('v0.8.0'), [0, 8, 0]);
-  assert.equal(versionAtLeast('v0.8.0', MIN_TAILCAT_VERSION), true);
-  assert.equal(versionAtLeast('v0.8.1', MIN_TAILCAT_VERSION), true);
-  assert.equal(versionAtLeast('v0.10.0', MIN_TAILCAT_VERSION), true);
-  assert.equal(versionAtLeast('v0.7.9', MIN_TAILCAT_VERSION), false);
-  assert.equal(versionAtLeast('tailcat version v0.7.0', MIN_TAILCAT_VERSION), false);
-  assert.equal(versionAtLeast(null, MIN_TAILCAT_VERSION), false);
+  assert.equal(versionAtLeast('v0.8.0', TAILCAT_VERSION), true);
+  assert.equal(versionAtLeast('v0.8.1', TAILCAT_VERSION), true);
+  assert.equal(versionAtLeast('v0.10.0', TAILCAT_VERSION), true);
+  assert.equal(versionAtLeast('v0.7.9', TAILCAT_VERSION), false);
+  assert.equal(versionAtLeast('tailcat version v0.7.0', TAILCAT_VERSION), false);
+  assert.equal(versionAtLeast(null, TAILCAT_VERSION), false);
 });
 
 test('detectSystem reports a missing tailcat without throwing', async () => {
