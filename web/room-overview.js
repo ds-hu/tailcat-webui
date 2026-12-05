@@ -79,6 +79,7 @@ function createTunnelLine(t) {
   defs.append(clip);
   svg.append(defs);
   const group = document.createElementNS(ns, 'g');
+  group.setAttribute('class', 'tunnel-line-group');
   group.setAttribute('clip-path', `url(#${clipId})`);
   svg.append(group);
 
