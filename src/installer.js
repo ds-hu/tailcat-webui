@@ -355,6 +355,10 @@ export class TailcatInstaller {
       this.progress = null;
       this.installedAt = result.installedAt;
       this.system = null;
+      // The caller's action response is a snapshot too; report the finished
+      // state rather than the busy flag the promise is about to clear.
+      this.busy = false;
+      this.abort = null;
       this.logger.info(`tailcat-webui: installed tailcat ${result.version ?? TAILCAT_VERSION} from ${result.source}`);
       return this.snapshot();
     } finally {
