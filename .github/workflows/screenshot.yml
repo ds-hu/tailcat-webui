@@ -104,6 +104,7 @@ jobs:
           name: screenshot-failure
           path: |
             docs/screenshots/debug.png
+            docs/screenshots/debug.html
             ${{ runner.temp }}/server.log
             ${{ runner.temp }}/server-empty.log
           if-no-files-found: ignore

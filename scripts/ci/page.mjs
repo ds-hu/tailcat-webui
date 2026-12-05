@@ -7,6 +7,7 @@
  * screenshots then show the same UI an operator would see.
  */
 
+import fs from 'node:fs/promises';
 import path from 'node:path';
 
 /** The masked address the ticket shows by default (18 stars). */
@@ -372,5 +373,38 @@ export async function captureFailure(page, dir) {
     console.error('[screenshots] page text follows:\n---\n' + text + '\n---');
   } catch {
     // The page is already gone; nothing else to print.
+  }
+  try {
+    const html = await page.content();
+    await fs.writeFile(path.join(dir, 'debug.html'), html);
+    console.error(`[screenshots] debug HTML: ${path.join(dir, 'debug.html')}`);
+  } catch (error) {
+    console.error(`[screenshots] could not write the debug HTML: ${error instanceof Error ? error.message : error}`);
+  }
+  try {
+    const probe = await page.evaluate(() => {
+      const describe = (element) => ({
+        tag: element.tagName.toLowerCase(),
+        className: typeof element.className === 'string' ? element.className : String(element.getAttribute('class') ?? ''),
+        background: getComputedStyle(element).backgroundColor,
+        color: getComputedStyle(element).color,
+        fontSize: getComputedStyle(element).fontSize,
+        html: element.outerHTML.slice(0, 180),
+      });
+      const points = [
+        [0.28, 0.5],
+        [0.6, 0.5],
+        [0.6, 0.72],
+        [0.5, 0.25],
+      ].map(([fx, fy]) => [Math.round(window.innerWidth * fx), Math.round(window.innerHeight * fy)]);
+      return points.map(([x, y]) => ({
+        x,
+        y,
+        stack: document.elementsFromPoint(x, y).slice(0, 6).map(describe),
+      }));
+    });
+    console.error('[screenshots] element probe:\n' + JSON.stringify(probe, null, 1));
+  } catch (error) {
+    console.error(`[screenshots] element probe failed: ${error instanceof Error ? error.message : error}`);
   }
 }
