@@ -1,0 +1,10 @@
+node_modules/
+*.log
+*.tgz
+.DS_Store
+*.bak
+*.bak-*
+coverage/
+.verify/
+.verify-shots/
+.tmp-*/

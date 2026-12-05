@@ -1,0 +1,121 @@
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    name: Documentation screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Put the tailcat stub on PATH
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin"
+          install -m 0755 scripts/ci/tailcat-stub.sh "$RUNNER_TEMP/bin/tailcat"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Start the consoles
+        env:
+          HOME: ${{ runner.temp }}/home
+          XDG_CONFIG_HOME: ${{ runner.temp }}/xdg-config
+          XDG_STATE_HOME: ${{ runner.temp }}/xdg-state
+          XDG_CACHE_HOME: ${{ runner.temp }}/xdg-cache
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME" "$XDG_CONFIG_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME" docs/screenshots
+
+          # Shot set 1: a normal console with the tailcat stub on PATH.
+          nohup node bin/tailcat-webui.js --port 17890 --no-open >"$RUNNER_TEMP/server.log" 2>&1 &
+          echo "$!" >"$RUNNER_TEMP/server.pid"
+
+          # Shot set 2: the install-missing state. No stub on PATH and an
+          # explicit binary path that cannot resolve, so the console reports
+          # tailcat as missing without touching anything outside RUNNER_TEMP.
+          NODE_BIN="$(command -v node)"
+          EMPTY_HOME="$RUNNER_TEMP/home-empty"
+          EMPTY_CONFIG="$RUNNER_TEMP/xdg-config-empty"
+          EMPTY_STATE="$RUNNER_TEMP/xdg-state-empty"
+          EMPTY_CACHE="$RUNNER_TEMP/xdg-cache-empty"
+          mkdir -p "$EMPTY_HOME" "$EMPTY_CONFIG" "$EMPTY_STATE" "$EMPTY_CACHE"
+          env -u HOME -u XDG_CONFIG_HOME -u XDG_STATE_HOME -u XDG_CACHE_HOME \
+            PATH=/usr/local/bin:/usr/bin:/bin \
+            HOME="$EMPTY_HOME" \
+            XDG_CONFIG_HOME="$EMPTY_CONFIG" \
+            XDG_STATE_HOME="$EMPTY_STATE" \
+            XDG_CACHE_HOME="$EMPTY_CACHE" \
+            nohup "$NODE_BIN" bin/tailcat-webui.js --port 17891 --no-open \
+              --binary "$RUNNER_TEMP/nonexistent-tailcat" >"$RUNNER_TEMP/server-empty.log" 2>&1 &
+          echo "$!" >"$RUNNER_TEMP/server-empty.pid"
+
+          wait_for() {
+            local port="$1" log="$2"
+            for _ in $(seq 1 120); do
+              if curl -fsS -o /dev/null "http://127.0.0.1:${port}/api/health"; then
+                return 0
+              fi
+              sleep 1
+            done
+            echo "the console did not start on 127.0.0.1:${port}" >&2
+            cat "$log" >&2 || true
+            return 1
+          }
+          wait_for 17890 "$RUNNER_TEMP/server.log"
+          wait_for 17891 "$RUNNER_TEMP/server-empty.log"
+
+      - name: Install Chromium for Playwright
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.0
+          npx playwright install --with-deps chromium
+
+      - name: Capture the screenshots
+        env:
+          TAILCAT_WEBUI_URL: http://127.0.0.1:17890
+          TAILCAT_WEBUI_EMPTY_URL: http://127.0.0.1:17891
+        run: |
+          node scripts/ci/screenshot.mjs
+          ls -l docs/screenshots
+
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: docs/screenshots
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-failure
+          path: |
+            docs/screenshots/debug.png
+            ${{ runner.temp }}/server.log
+            ${{ runner.temp }}/server-empty.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Stop the console
+        if: always()
+        run: |
+          for pidfile in "$RUNNER_TEMP/server.pid" "$RUNNER_TEMP/server-empty.pid"; do
+            if [ -f "$pidfile" ]; then
+              kill "$(cat "$pidfile")" 2>/dev/null || true
+            fi
+          done
+          pkill -f "$RUNNER_TEMP/bin/tailcat" 2>/dev/null || true
+          pkill -f "scripts/ci/tailcat-stub.sh" 2>/dev/null || true

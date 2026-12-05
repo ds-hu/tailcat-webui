@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh" data-theme="light" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>tailcat webui</title>
+  <meta name="description" content="A quiet console for tailcat: map local ports through an encrypted tunnel and pair devices with a ticket.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <script src="/assets/boot.js"></script>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar" role="banner">
+      <a class="brand" href="#overview">
+        <img class="brand-mark" src="/icon.svg" alt="" width="28" height="28" decoding="async">
+        <h1 class="brand-name">tailcat webui</h1>
+      </a>
+      <div class="topbar-actions" id="topbar-actions"></div>
+    </header>
+    <div class="app-main">
+      <nav class="room-rail" id="room-rail" role="tablist" aria-label="房间"></nav>
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+  <script type="module" src="/assets/main.js"></script>
+</body>
+</html>

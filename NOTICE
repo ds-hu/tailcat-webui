@@ -1,0 +1,23 @@
+tailcat-webui
+Copyright (c) 2026 ds-hu
+
+Third-party attributions
+========================
+
+Cat icon
+  icon.svg is adapted from Twemoji (https://github.com/jdecked/twemoji),
+  U+1F431 "cat face". Twemoji graphics are licensed under the Creative
+  Commons Attribution 4.0 International license (CC-BY 4.0):
+  https://creativecommons.org/licenses/by/4.0/
+  Copyright 2020 Twitter, Inc and other contributors.
+  Changes: recolored to the project palette, simplified for a 48 px tile,
+  and placed on a dark rounded tile.
+
+tailcat
+  This package manages the tailcat CLI but does not redistribute it.
+  tailcat is Copyright (c) Tailscale Inc. and contributors, licensed under
+  the BSD 3-Clause license: https://github.com/tailscale/tailcat
+
+qrcode-generator
+  vendor/qrcode.mjs is qrcode-generator by Kazuhiko Arase, licensed under
+  the MIT license: https://github.com/kazuhikoarase/qrcode-generator

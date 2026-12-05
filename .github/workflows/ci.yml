@@ -1,0 +1,136 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Syntax check the CLI entry point
+        run: node --check bin/tailcat-webui.js
+
+      - name: Run the test suite
+        run: npm test
+
+      - name: Check the published file set
+        run: npm pack --dry-run
+
+  smoke:
+    name: Server smoke
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Start the console against a stub tailcat
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          server_pid=""
+          cleanup() {
+            if [ -n "$server_pid" ]; then
+              kill "$server_pid" 2>/dev/null || true
+            fi
+            rm -rf "$work"
+          }
+          trap cleanup EXIT
+
+          # The stub only answers `version`, prints an address, and stays alive
+          # until it is terminated; the real binary is never downloaded.
+          cat > "$work/tailcat" <<'STUB'
+          #!/usr/bin/env bash
+          if [ "${1:-}" = "version" ]; then
+            echo "tailcat version v0.8.0"
+            exit 0
+          fi
+          echo '## Server listening with new address: tcCiSmokeAddress1234567890' >&2
+          trap 'exit 0' TERM INT
+          while true; do sleep 1; done
+          STUB
+          chmod +x "$work/tailcat"
+          export HOME="$work/home"
+          mkdir -p "$HOME" "$work/state"
+
+          node bin/tailcat-webui.js --port 17890 --binary "$work/tailcat" --state-dir "$work/state" --no-open \
+            >"$work/server.log" 2>&1 &
+          server_pid=$!
+
+          ready=""
+          for _ in $(seq 1 100); do
+            if curl -fsS -o /dev/null http://127.0.0.1:17890/api/health; then
+              ready="yes"
+              break
+            fi
+            sleep 0.2
+          done
+          if [ -z "$ready" ]; then
+            echo "the console did not start" >&2
+            cat "$work/server.log" >&2
+            exit 1
+          fi
+
+          action() {
+            curl -fsS -X POST http://127.0.0.1:17890/api/action \
+              -H 'content-type: application/json' \
+              -H 'x-tailcat-webui: 1' \
+              --data "$1"
+          }
+
+          # An ephemeral key needs no saved key, and one mapping gives the
+          # supervisor something to expose.
+          action '{"action":"settings","settings":{"addressMode":"ephemeral","extraTargets":["13080:127.0.0.1:18080"]}}' \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(j.ok!==true)process.exit(1)})'
+          action '{"action":"start"}' >/dev/null
+
+          online=""
+          for _ in $(seq 1 100); do
+            state="$(curl -fsS http://127.0.0.1:17890/api/state)"
+            if printf '%s' "$state" | grep -q '"phase":"online"'; then
+              online="yes"
+              break
+            fi
+            sleep 0.2
+          done
+          if [ -z "$online" ]; then
+            echo "the stub tunnel did not come online" >&2
+            cat "$work/server.log" >&2
+            curl -fsS http://127.0.0.1:17890/api/state >&2 || true
+            exit 1
+          fi
+
+          curl -fsS http://127.0.0.1:17890/api/state \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(j.ok!==true)process.exit(1);if(j.pairing===null)process.exit(1);if(j.pairing.port!==13080)process.exit(1);if(j.pairing.command!==`tailcat forward ${j.pairing.address} 18080:13080`)process.exit(1);if(!j.pairing.qr||j.pairing.qr.rows.length!==j.pairing.qr.size)process.exit(1)})'
+
+          test "$(curl -fsS -o /dev/null -w '%{http_code}' http://127.0.0.1:17890/)" = 200
+          test "$(curl -fsS -o /dev/null -w '%{http_code}' http://127.0.0.1:17890/icon.svg)" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: evil.example:17890' http://127.0.0.1:17890/api/state)" = 421
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' http://127.0.0.1:17890/api/action --data '{"action":"stop"}')" = 403
+
+          echo "smoke ok"

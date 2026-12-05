@@ -1,0 +1,58 @@
+{
+  "name": "tailcat-webui",
+  "version": "0.1.0",
+  "description": "A quiet visual console for tailcat: serve local ports through an encrypted tunnel, pair devices with a ticket, and watch the line.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/index.js",
+    "./server": "./src/server.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "tailcat-webui": "./bin/tailcat-webui.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "web",
+    "vendor",
+    "docs",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "README.en.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node --check bin/tailcat-webui.js",
+    "start": "node bin/tailcat-webui.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ds-hu/tailcat-webui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ds-hu/tailcat-webui/issues"
+  },
+  "homepage": "https://github.com/ds-hu/tailcat-webui#readme",
+  "keywords": [
+    "tailcat",
+    "tailscale",
+    "wireguard",
+    "tunnel",
+    "remote-access",
+    "web-ui",
+    "webui",
+    "port-forwarding",
+    "derp"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
