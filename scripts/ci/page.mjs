@@ -265,18 +265,45 @@ export async function assertNoHorizontalOverflow(page, label) {
           widest.push({
             tag: element.tagName.toLowerCase(),
             className: typeof element.className === 'string' ? element.className : '',
+            left: Math.round(rect.left),
+            top: Math.round(rect.top),
             right: Math.round(rect.right),
             width: Math.round(rect.width),
+            height: Math.round(rect.height),
+            background: getComputedStyle(element).backgroundColor,
+            radius: getComputedStyle(element).borderRadius,
           });
         }
       }
     }
-    return { scrollWidth: root.scrollWidth, innerWidth: window.innerWidth, widest: widest.slice(0, 8) };
+    const large = [];
+    for (const element of document.querySelectorAll('body *')) {
+      const rect = element.getBoundingClientRect();
+      if (rect.width * rect.height < 0.15 * window.innerWidth * window.innerHeight) continue;
+      const background = getComputedStyle(element).backgroundColor;
+      if (background === 'rgba(0, 0, 0, 0)' || background === 'transparent') continue;
+      large.push({
+        tag: element.tagName.toLowerCase(),
+        className: typeof element.className === 'string' ? element.className : '',
+        left: Math.round(rect.left),
+        top: Math.round(rect.top),
+        width: Math.round(rect.width),
+        height: Math.round(rect.height),
+        background,
+        radius: getComputedStyle(element).borderRadius,
+      });
+    }
+    return {
+      scrollWidth: root.scrollWidth,
+      innerWidth: window.innerWidth,
+      widest: widest.slice(0, 8),
+      large: large.slice(0, 10),
+    };
   });
   if (metrics.scrollWidth > metrics.innerWidth + 1) {
     throw new Error(
       `Horizontal overflow at ${label}: scrollWidth ${metrics.scrollWidth} > innerWidth ${metrics.innerWidth}. ` +
-        `Widest elements: ${JSON.stringify(metrics.widest)}`,
+        `Widest elements: ${JSON.stringify(metrics.widest)}. Large painted elements: ${JSON.stringify(metrics.large)}`,
     );
   }
 }
