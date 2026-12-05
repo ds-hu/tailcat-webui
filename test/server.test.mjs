@@ -149,7 +149,8 @@ test('the Host header must name this loopback console', async () => {
     assert.equal((await request(port, { headers: { host: `evil.example:${port}` } })).status, 421);
     assert.equal((await request(port, { headers: { host: `127.0.0.1:${port + 1}` } })).status, 421);
     assert.equal((await request(port, { headers: { host: '127.0.0.1' } })).status, 421);
-    assert.equal((await request(port, { setHost: false })).status, 421);
+    // HTTP/1.1 without Host is refused by Node's parser before the route runs.
+    assert.equal((await request(port, { setHost: false })).status, 400);
     await app.stop();
   });
 });

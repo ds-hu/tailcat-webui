@@ -197,11 +197,11 @@ test('an unpaired close reports no path, and tailcat’s sentinel is reported as
   supervisor.onStderr(1, closeLine());
   assert.equal(supervisor.snapshot().recent[0].via, null);
 
+  // An open is pending until its close arrives; the sentinel peer and path
+  // become null instead of leaking tailcat's placeholders into the console.
   supervisor.onStderr(1, '2026/12/05 00:00:00 [conn] open peer=unknown proto=tcp port=13080 service=forward via=unknown');
-  const blind = supervisor.snapshot().recent[0];
   supervisor.onStderr(1, closeLine({ peer: 'unknown' }));
   const paired = supervisor.snapshot().recent[0];
-  assert.equal(blind.peer, null);
   assert.equal(paired.via, null);
   assert.equal(paired.peer, null);
 });

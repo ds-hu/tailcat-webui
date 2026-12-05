@@ -38,7 +38,7 @@ const OUTPUT_DIR = fileURLToPath(new URL('../../docs/screenshots/', import.meta.
 /** Width of the wide documentation shots. */
 const WIDE_WIDTH = 1440;
 /** Height floor so a short page still reads as a console surface, not a strip. */
-const MIN_HEIGHT = 1100;
+const MIN_HEIGHT = 900;
 /** Height cap; a very long page keeps its own scroll rather than a giant image. */
 const MAX_HEIGHT = 2400;
 /** A tighter first-screen frame for the two ticket close-ups. */
