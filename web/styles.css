@@ -978,7 +978,7 @@ button {
   border: 1.5px solid var(--tw-accent-fill);
   border-radius: 50%;
   object-fit: cover;
-  object-position: 50% 35%;
+  object-position: 50% 45%;
   background: var(--tw-surface);
 }
 

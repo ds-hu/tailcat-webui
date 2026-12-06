@@ -163,7 +163,7 @@ export function catSeal(size = 56) {
   return h('span', { class: 'cat-seal', 'aria-hidden': 'true', style: { width: `${size}px`, height: `${size}px` } },
     h('img', {
       class: 'cat-seal-img',
-      src: '/icon.png',
+      src: '/assets/portrait.jpg',
       alt: '',
       width: size,
       height: size,
