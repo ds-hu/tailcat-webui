@@ -232,7 +232,7 @@ hover 只改变底色/描边；禁用 opacity .45 且不可点。触控目标：
 
 ### 7.8 Keeper（看家卡）
 - 位置：总览最末尾，steps 之后；宽屏横向 flex，窄屏换行，永不进入首屏前两屏。
-- 结构：88px 圆头像（`portrait.jpg`，`object-position: 50% 25%`，2px 表面色描边 + 1px 发丝环）
+- 结构：88px 圆头像（`portrait.jpg`，`object-position: 50% 45%`，2px 表面色描边 + 1px 发丝环）
   + 右上角玫瑰蝴蝶结；右侧标题（展示字 19px，前接 18px 像素猫贴纸）+ 12.5px 说明
   + 10.5px 来源行；最右 56px 像素猫线稿（窄屏隐藏）。
 - 底色：`--tw-accent-wash` 的左上角径向光晕 + `--tw-surface`；1px `--tw-line`，16 圆角。
