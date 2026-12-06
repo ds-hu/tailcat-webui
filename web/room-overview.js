@@ -20,6 +20,8 @@ import {
   setDisabled,
   setClass,
   syncSignature,
+  pixelCat,
+  ribbonBow,
   CAT_FACE_PATH,
   CAT_EYES_PATH,
 } from './components.js';
@@ -254,13 +256,33 @@ export function createOverviewRoom(ctx) {
           h('p', { class: 'step-text' }, t('step3Body')),
           stepLocalSlot))));
 
+  /* Keeper card ------------------------------------------------------------- */
+  const keeperArt = h('div', { class: 'keeper-art' },
+    h('img', {
+      class: 'keeper-portrait',
+      src: '/assets/portrait.jpg',
+      alt: '',
+      width: 176,
+      height: 176,
+      loading: 'lazy',
+      decoding: 'async',
+    }),
+    ribbonBow(30));
+  const keeper = h('section', { class: 'keeper', 'data-testid': 'keeper', 'aria-labelledby': 'keeper-title' },
+    keeperArt,
+    h('div', { class: 'keeper-copy' },
+      h('h2', { class: 'keeper-title', id: 'keeper-title' }, pixelCat(18), t('keeperTitle')),
+      h('p', { class: 'keeper-text' }, t('keeperBody')),
+      h('p', { class: 'keeper-credit' }, t('keeperCredit'))),
+    h('div', { class: 'keeper-plush', 'aria-hidden': 'true' }, pixelCat(56)));
+
   const el = h('section', {
     class: 'room',
     'data-testid': 'room-panel-overview',
     id: 'room-overview',
     role: 'tabpanel',
     'aria-labelledby': 'tab-overview',
-  }, programBanner, errorAlert, hero, tunnel.el, ticket.el, pqCallout, steps);
+  }, programBanner, errorAlert, hero, tunnel.el, ticket.el, pqCallout, steps, keeper);
 
   function disarmRotate() {
     ui.rotateArmed = false;
