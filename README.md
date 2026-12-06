@@ -95,7 +95,7 @@ tailcat-webui [--port <n>] [--binary <path>] [--state-dir <dir>] [--no-open] [--
 
 - 核心 API 契约与安全模型：[docs/CORE-API.md](docs/CORE-API.md)
 - 视觉与交互规范：[docs/DESIGN.md](docs/DESIGN.md)
-- 内置二维码编码器的版权说明：[NOTICE](NOTICE)
+- 形象图、图标与二维码编码器的版权说明：[NOTICE](NOTICE)
 
 ## 许可证
 
