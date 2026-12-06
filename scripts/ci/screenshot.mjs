@@ -42,7 +42,7 @@ const MIN_HEIGHT = 900;
 /** Height cap; a very long page keeps its own scroll rather than a giant image. */
 const MAX_HEIGHT = 2400;
 /** A tighter first-screen frame for the two ticket close-ups. */
-const TICKET_FRAME = { width: 1180, height: 1000 };
+const TICKET_FRAME = { width: 1180, height: 1200 };
 
 /**
  * @param {number} ms - delay.
