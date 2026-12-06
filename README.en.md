@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="docs/assets/character.jpg" width="560" alt="A cat-eared girl holding a pixel-cat plush, with a screen reading tailscale up behind her">
+</p>
+
+<p align="center"><sub>Character and icon artwork created with gpt-image-2.6.</sub></p>
+
 English · [简体中文](README.md)
 
 # tailcat-webui
@@ -76,6 +82,8 @@ The Screenshots workflow captures the interface against a real server and stores
 `docs/screenshots/`:
 
 ![Overview, light](docs/screenshots/01-overview-light.png)
+
+![The keeper card](docs/screenshots/09-keeper.png)
 
 | Ticket | QR code |
 | --- | --- |

@@ -108,6 +108,10 @@ const zh = {
   step3Title: '打开客户端本机地址',
   step3Body: '在客户端设备上打开这个地址。',
 
+  keeperTitle: '猫猫看家',
+  keeperBody: '隧道、密钥和这张票根交给 tailcat 看管；这只猫只负责把地址安全地交到你手上。',
+  keeperCredit: '形象图 · gpt-image-2.6',
+
   settingsTitle: '设置',
   settingsSubtitle: '带琥珀点的字段已由这里覆盖，其余跟随默认配置。',
   save: '保存',
@@ -414,6 +418,10 @@ const en = {
   step2Body: 'Run this command on the client to carry the tunnel port to a local port.',
   step3Title: 'Open the client address',
   step3Body: 'Open this address in the client device’s browser.',
+
+  keeperTitle: 'Cat on watch',
+  keeperBody: 'tailcat keeps the tunnel, the keys and this ticket; this cat only makes sure the address reaches you safely.',
+  keeperCredit: 'Artwork · gpt-image-2.6',
 
   settingsTitle: 'Settings',
   settingsSubtitle: 'Fields with an amber dot are overridden here; the rest follow the built-in defaults.',

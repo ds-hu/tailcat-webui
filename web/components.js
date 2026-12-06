@@ -103,19 +103,73 @@ export function icon(name) {
 
 
 /**
- * The round amber stamp with the cat face. Decorative: the ticket text around
- * it already says everything it stands for.
+ * A small bow, echoing the ribbon in the artwork. Decoration only.
+ * @param {number} [size] - rendered width in pixels.
+ * @returns {Element} bow.
+ */
+export function ribbonBow(size = 26) {
+  return fromMarkup(`<svg class="ribbon-bow" width="${size}" height="${Math.round(size * 0.72)}" viewBox="0 0 32 23" aria-hidden="true" focusable="false">
+    <g fill="var(--tw-ribbon)" stroke="var(--tw-ribbon-deep)" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M15 11C10.2 3.6 2.2 4.4 3.3 11c-1.1 6.6 6.9 7.4 11.7 0Z"/>
+      <path d="M17 11c4.8-7.4 12.8-6.6 11.7 0 1.1 6.6-6.9 7.4-11.7 0Z"/>
+      <path d="M15.1 13.2 12.7 20l3.3-1.7 1.2 2.8 1.2-2.8 3.3 1.7-2.4-6.8Z"/>
+      <circle cx="16" cy="11" r="2.2" fill="var(--tw-ribbon-soft)" stroke-width="1"/>
+    </g>
+  </svg>`);
+}
+
+/**
+ * The pixel-cat plush from the artwork, drawn as a sticker. `currentColor`
+ * carries the head so the cat inverts with the theme; the ears and nose keep
+ * the rose accent.
+ * @param {number} [size] - rendered size in pixels.
+ * @returns {Element} pixel cat.
+ */
+export function pixelCat(size = 28) {
+  return fromMarkup(`<svg class="pixel-cat" width="${size}" height="${size}" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+    <g fill="currentColor">
+      <rect x="2" y="1" width="3" height="4"/>
+      <rect x="11" y="1" width="3" height="4"/>
+      <rect x="4" y="3" width="8" height="2"/>
+      <rect x="3" y="4" width="10" height="7"/>
+    </g>
+    <g fill="var(--tw-ribbon)">
+      <rect x="2" y="2" width="1" height="2"/>
+      <rect x="13" y="2" width="1" height="2"/>
+      <rect x="7" y="8" width="2" height="1"/>
+    </g>
+    <g fill="var(--tw-surface)">
+      <rect x="5" y="6" width="2" height="2"/>
+      <rect x="9" y="6" width="2" height="2"/>
+      <rect x="4" y="11" width="8" height="3"/>
+    </g>
+    <g fill="currentColor">
+      <rect x="5" y="6" width="1" height="1"/>
+      <rect x="9" y="6" width="1" height="1"/>
+      <rect x="6" y="12" width="1" height="1"/>
+      <rect x="8" y="12" width="1" height="1"/>
+      <rect x="7" y="13" width="1" height="1"/>
+    </g>
+  </svg>`);
+}
+
+/**
+ * The ticket's round stamp: the artwork portrait inside the amber ring, with a
+ * ribbon pinned to its corner. Decorative; the ticket text carries the facts.
  * @param {number} [size] - pixel size.
  * @returns {HTMLElement} seal.
  */
 export function catSeal(size = 56) {
-  const markup = `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true" focusable="false">
-    <circle cx="32" cy="32" r="30.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g transform="translate(15.5 16) scale(0.92)">
-      <path fill="currentColor" fill-rule="evenodd" d="${CAT_FACE_PATH} ${CAT_EYES_PATH}"/>
-    </g>
-  </svg>`;
-  return h('span', { class: 'cat-seal', 'aria-hidden': 'true' }, fromMarkup(markup));
+  return h('span', { class: 'cat-seal', 'aria-hidden': 'true', style: { width: `${size}px`, height: `${size}px` } },
+    h('img', {
+      class: 'cat-seal-img',
+      src: '/assets/portrait.jpg',
+      alt: '',
+      width: size,
+      height: size,
+      decoding: 'async',
+    }),
+    ribbonBow(Math.max(18, Math.round(size * 0.42))));
 }
 
 /** Field hint ids only need to be unique inside this document. */

@@ -49,6 +49,10 @@ function createWebRoot(dir) {
   fs.writeFileSync(path.join(root, 'assets', 'app.js'), 'console.log("app");');
   fs.writeFileSync(path.join(root, 'assets', 'style.css'), 'body{color:#000}');
   fs.writeFileSync(path.join(root, 'icon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  fs.writeFileSync(
+    path.join(root, 'icon.png'),
+    Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64'),
+  );
   fs.writeFileSync(path.join(dir, 'secret.txt'), 'do not serve');
   return root;
 }
@@ -282,6 +286,10 @@ test('static files are served with the right types and no directory escapes', as
     const icon = await request(port, { path: '/icon.svg' });
     assert.equal(icon.status, 200);
     assert.equal(icon.headers['content-type'], 'image/svg+xml');
+
+    const pngIcon = await request(port, { path: '/icon.png' });
+    assert.equal(pngIcon.status, 200);
+    assert.equal(pngIcon.headers['content-type'], 'image/png');
 
     assert.equal((await request(port, { path: '/missing.txt' })).status, 404);
     assert.equal((await request(port, { path: '/assets/../secret.txt' })).status, 404);

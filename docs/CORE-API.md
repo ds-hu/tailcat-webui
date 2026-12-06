@@ -302,7 +302,7 @@ app.manager            // 供测试/嵌入
 - `GET /api/state` → `{ ok: true, ...manager.snapshot(), server: { url, host, port } }`。
 - `POST /api/action` → JSON `{ action, ... }`，返回 `{ ok: true, ...snapshot, server }`；
   失败 `{ ok: false, error: { code, message } }` + 对应状态码。
-- 静态：`/` → `web/index.html`；`/assets/*` → `web/*`；`/icon.svg`；正确 content-type；
+- 静态：`/` → `web/index.html`；`/assets/*` → `web/*`；`/icon.png`（`/icon.svg` 兼容旧路径）；正确 content-type；
   `cache-control: no-store`。禁止目录穿越（解析后必须落在 `web/` 内）。
 - 安全（必须实现）：
   - `Host` 必须是回环 host（`127.0.0.1`、`localhost`、`[::1]`）且端口匹配，否则 421。

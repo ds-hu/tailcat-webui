@@ -130,6 +130,14 @@ async function main() {
     saved.push(await shot(page, OUTPUT_DIR, '01-overview-light.png'));
     assertPageHealthy(wide.errors);
 
+    /* 09 — the keeper card, close up. */
+    const keeper = page.locator('[data-testid="keeper"]').first();
+    await keeper.scrollIntoViewIfNeeded();
+    await wait(300);
+    const keeperFile = `${OUTPUT_DIR}09-keeper.png`;
+    await keeper.screenshot({ path: keeperFile });
+    saved.push(keeperFile);
+
     await goRoom(page, 'settings');
     await openDrawer(page, 'tunnel');
     await fitViewport(page);

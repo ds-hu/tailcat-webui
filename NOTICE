@@ -4,14 +4,20 @@ Copyright (c) 2026 ds-hu
 Third-party attributions
 ========================
 
-Cat icon
-  icon.svg is adapted from Twemoji (https://github.com/jdecked/twemoji),
-  U+1F431 "cat face". Twemoji graphics are licensed under the Creative
-  Commons Attribution 4.0 International license (CC-BY 4.0):
+Artwork
+  icon.png, docs/assets/character.jpg and docs/assets/portrait.jpg were
+  created with gpt-image-2.6 for this project. The console keeps those
+  images as local assets; it does not fetch artwork at runtime.
+
+Tunnel cat glyph
+  The small cat that rides the tunnel line in web/room-overview.js is adapted
+  from Twemoji (https://github.com/jdecked/twemoji), U+1F431 "cat face".
+  Twemoji graphics are licensed under the Creative Commons Attribution 4.0
+  International license (CC-BY 4.0):
   https://creativecommons.org/licenses/by/4.0/
   Copyright 2020 Twitter, Inc and other contributors.
-  Changes: recolored to the project palette, simplified for a 48 px tile,
-  and placed on a dark rounded tile.
+  Changes: recolored to the console's current text color, trimmed for the
+  tunnel line, and combined with a tail.
 
 tailcat
   This package manages the tailcat CLI but does not redistribute it.

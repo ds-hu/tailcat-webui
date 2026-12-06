@@ -360,7 +360,12 @@ export function createTailcatWebui(options = {}) {
    */
   async function resolveStaticFile(pathname) {
     if (pathname === '/' || pathname === '/index.html') return firstFile([['index.html']]);
-    if (pathname === '/icon.svg') return firstFile([['icon.svg'], ['assets', 'icon.svg']]);
+    if (pathname === '/icon.png') {
+      return firstFile([['icon.png'], ['assets', 'icon.png'], ['icon.svg'], ['assets', 'icon.svg']]);
+    }
+    if (pathname === '/icon.svg') {
+      return firstFile([['icon.svg'], ['assets', 'icon.svg'], ['icon.png'], ['assets', 'icon.png']]);
+    }
     if (pathname.startsWith('/assets/')) {
       const segments = safeSegments(pathname.slice('/assets/'.length));
       if (segments === null) return null;

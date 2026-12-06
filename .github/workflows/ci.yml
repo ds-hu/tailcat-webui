@@ -129,7 +129,7 @@ jobs:
             | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(j.ok!==true)process.exit(1);if(j.pairing===null)process.exit(1);if(j.pairing.port!==13080)process.exit(1);if(j.pairing.command!==`tailcat forward ${j.pairing.address} 18080:13080`)process.exit(1);if(!j.pairing.qr||j.pairing.qr.rows.length!==j.pairing.qr.size)process.exit(1)})'
 
           test "$(curl -fsS -o /dev/null -w '%{http_code}' http://127.0.0.1:17890/)" = 200
-          test "$(curl -fsS -o /dev/null -w '%{http_code}' http://127.0.0.1:17890/icon.svg)" = 200
+          test "$(curl -fsS -o /dev/null -w '%{http_code}' http://127.0.0.1:17890/icon.png)" = 200
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: evil.example:17890' http://127.0.0.1:17890/api/state)" = 421
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' http://127.0.0.1:17890/api/action --data '{"action":"stop"}')" = 403
 

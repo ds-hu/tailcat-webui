@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="docs/assets/character.jpg" width="560" alt="猫耳少女抱着像素猫玩偶，身后的屏幕上显示 tailscale up">
+</p>
+
+<p align="center"><sub>形象图与图标由 gpt-image-2.6 创作。</sub></p>
+
 [English](README.en.md) · 简体中文
 
 # tailcat-webui
@@ -66,6 +72,8 @@ tailcat-webui [--port <n>] [--binary <path>] [--state-dir <dir>] [--no-open] [--
 截图由仓库的 Screenshots 工作流在真实服务上生成，保存在 `docs/screenshots/`：
 
 ![总览（浅色）](docs/screenshots/01-overview-light.png)
+
+![猫猫看家装饰卡](docs/screenshots/09-keeper.png)
 
 | 票根 | 二维码 |
 | --- | --- |
