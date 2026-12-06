@@ -1,6 +1,6 @@
 {
   "name": "tailcat-webui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A quiet visual console for tailcat: serve local ports through an encrypted tunnel, pair devices with a ticket, and watch the line.",
   "type": "module",
   "license": "MIT",
