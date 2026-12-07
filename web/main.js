@@ -13,6 +13,9 @@ import { resolveLang, translate } from './dict.js';
 import {
   h,
   icon,
+  dotGrid,
+  nightStar,
+  pixelCat,
   button,
   noticeBar,
   skeleton,
@@ -26,9 +29,9 @@ import { createDiagnosticsRoom } from './room-diagnostics.js';
 const THEME_KEY = 'tailcat-webui.theme';
 const LANG_KEY = 'tailcat-webui.lang';
 const ROOMS = [
-  { id: 'overview', titleKey: 'tabOverview', testid: 'room-overview' },
-  { id: 'settings', titleKey: 'tabSettings', testid: 'room-settings' },
-  { id: 'diagnostics', titleKey: 'tabDiagnostics', testid: 'room-diagnostics' },
+  { id: 'overview', titleKey: 'tabOverview', testid: 'room-overview', icon: 'roomOverview' },
+  { id: 'settings', titleKey: 'tabSettings', testid: 'room-settings', icon: 'roomSettings' },
+  { id: 'diagnostics', titleKey: 'tabDiagnostics', testid: 'room-diagnostics', icon: 'roomDiagnostics' },
 ];
 const THEME_CYCLE = ['system', 'light', 'dark'];
 const THEME_ICONS = { system: 'system', light: 'sun', dark: 'moon' };
@@ -53,6 +56,8 @@ const ui = {
 const content = document.getElementById('content');
 const rail = document.getElementById('room-rail');
 const topbarActions = document.getElementById('topbar-actions');
+const brandConstellation = document.getElementById('brand-constellation');
+const railEmblem = document.getElementById('rail-emblem');
 
 let t = makeTranslator(shell.lang);
 let toastSignature = '';
@@ -273,6 +278,7 @@ function buildRail() {
       tabindex: '-1',
     },
       h('span', { class: 'room-dot', 'aria-hidden': 'true' }),
+      h('span', { class: 'room-icon', 'aria-hidden': 'true' }, icon(room.icon)),
       h('span', { class: 'room-label' }, t(room.titleKey)));
     buttonEl.addEventListener('click', () => goRoom(room.id));
     railButtons.set(room.id, buttonEl);
@@ -346,6 +352,17 @@ function buildContent() {
 }
 
 function buildShell() {
+  if (brandConstellation) {
+    brandConstellation.replaceChildren(dotGrid(15));
+  }
+  if (railEmblem) {
+    railEmblem.replaceChildren(
+      h('span', { class: 'rail-emblem-rule' }),
+      h('div', { class: 'rail-emblem-badges' },
+        pixelCat(22),
+        nightStar(11),
+        dotGrid(15)));
+  }
   buildRail();
   buildTopbar();
   buildContent();
