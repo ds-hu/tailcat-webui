@@ -92,9 +92,9 @@ body {
   background-image:
     radial-gradient(circle at 1px 1px, var(--tw-paper-dot) 1px, transparent 0),
     var(--tw-bg-glow);
-  background-size: 22px 22px, 100% 100%;
-  background-position: 0 0, 0 0;
-  background-repeat: repeat, no-repeat;
+  background-size: 22px 22px, 100% 100%, 100% 100%;
+  background-position: 0 0, 0 0, 0 0;
+  background-repeat: repeat, no-repeat, no-repeat;
   color: var(--tw-ink);
   font-family: var(--tw-body);
   font-size: 13px;
