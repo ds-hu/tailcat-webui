@@ -77,17 +77,6 @@ function factRow(t, labelKey, options = {}) {
 }
 
 /**
- * @param {string} iconName - ICONS key.
- * @param {string} title - heading text.
- * @returns {HTMLElement} framed panel header.
- */
-function panelHead(iconName, title) {
-  return h('div', { class: 'panel-head' },
-    h('span', { class: 'panel-icon', 'aria-hidden': 'true' }, icon(iconName)),
-    h('h3', { class: 'panel-title' }, title));
-}
-
-/**
  * @param {Function} t - translator.
  * @param {'zh' | 'en'} lang - language code.
  * @param {object} entry - connection record.
@@ -106,17 +95,6 @@ function connectionRow(t, lang, entry) {
 }
 
 /**
- * @param {string} iconName - ICONS key.
- * @param {string} title - heading text.
- * @returns {HTMLElement} framed panel header.
- */
-function panelHead(iconName, title) {
-  return h('div', { class: 'panel-head' },
-    h('span', { class: 'panel-icon', 'aria-hidden': 'true' }, icon(iconName)),
-    h('h3', { class: 'panel-title' }, title));
-}
-
-/**
  * @param {Function} t - translator.
  * @param {string | null} reason - machine reason from tailcat.
  * @returns {string} localized reason.
@@ -126,17 +104,6 @@ function refusalReason(t, reason) {
   if (reason === 'port-not-served') return t('refusalPortNotServed');
   if (typeof reason === 'string' && reason !== '') return reason;
   return t('refusalUnknown');
-}
-
-/**
- * @param {string} iconName - ICONS key.
- * @param {string} title - heading text.
- * @returns {HTMLElement} framed panel header.
- */
-function panelHead(iconName, title) {
-  return h('div', { class: 'panel-head' },
-    h('span', { class: 'panel-icon', 'aria-hidden': 'true' }, icon(iconName)),
-    h('h3', { class: 'panel-title' }, title));
 }
 
 /**
