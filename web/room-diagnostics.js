@@ -9,6 +9,8 @@
 import {
   h,
   button,
+  setButtonLabel,
+  icon,
   alertBox,
   setText,
   setHidden,
@@ -47,6 +49,17 @@ const INSTALL_PHASE_KEYS = {
 const MANUAL_URL = 'https://github.com/tailscale/tailcat/releases';
 
 /**
+ * @param {string} iconName - ICONS key.
+ * @param {string} title - heading text.
+ * @returns {HTMLElement} framed panel header.
+ */
+function panelHead(iconName, title) {
+  return h('div', { class: 'panel-head' },
+    h('span', { class: 'panel-icon', 'aria-hidden': 'true' }, icon(iconName)),
+    h('h3', { class: 'panel-title' }, title));
+}
+
+/**
  * @param {Function} t - translator.
  * @param {string} labelKey - label copy key.
  * @param {{ mono?: boolean, testid?: string }} [options] - value style.
@@ -61,6 +74,17 @@ function factRow(t, labelKey, options = {}) {
     h('span', { class: 'fact-label' }, t(labelKey)),
     value);
   return { row, value };
+}
+
+/**
+ * @param {string} iconName - ICONS key.
+ * @param {string} title - heading text.
+ * @returns {HTMLElement} framed panel header.
+ */
+function panelHead(iconName, title) {
+  return h('div', { class: 'panel-head' },
+    h('span', { class: 'panel-icon', 'aria-hidden': 'true' }, icon(iconName)),
+    h('h3', { class: 'panel-title' }, title));
 }
 
 /**
@@ -82,6 +106,17 @@ function connectionRow(t, lang, entry) {
 }
 
 /**
+ * @param {string} iconName - ICONS key.
+ * @param {string} title - heading text.
+ * @returns {HTMLElement} framed panel header.
+ */
+function panelHead(iconName, title) {
+  return h('div', { class: 'panel-head' },
+    h('span', { class: 'panel-icon', 'aria-hidden': 'true' }, icon(iconName)),
+    h('h3', { class: 'panel-title' }, title));
+}
+
+/**
  * @param {Function} t - translator.
  * @param {string | null} reason - machine reason from tailcat.
  * @returns {string} localized reason.
@@ -91,6 +126,17 @@ function refusalReason(t, reason) {
   if (reason === 'port-not-served') return t('refusalPortNotServed');
   if (typeof reason === 'string' && reason !== '') return reason;
   return t('refusalUnknown');
+}
+
+/**
+ * @param {string} iconName - ICONS key.
+ * @param {string} title - heading text.
+ * @returns {HTMLElement} framed panel header.
+ */
+function panelHead(iconName, title) {
+  return h('div', { class: 'panel-head' },
+    h('span', { class: 'panel-icon', 'aria-hidden': 'true' }, icon(iconName)),
+    h('h3', { class: 'panel-title' }, title));
 }
 
 /**
@@ -151,7 +197,7 @@ export function createDiagnosticsRoom(ctx) {
   const stateFileFact = factRow(t, 'factStateFile', { mono: true });
 
   const factsPanel = h('section', { class: 'panel' },
-    h('h3', { class: 'panel-title' }, t('factsTitle')),
+    panelHead('diagFacts', t('factsTitle')),
     h('div', { class: 'facts' },
       phaseFact.row,
       addressFact.row,
@@ -177,7 +223,7 @@ export function createDiagnosticsRoom(ctx) {
   const installErrorSlot = h('div', { class: 'install-error-slot' });
 
   const installButton = button({ label: t('programInstall'), variant: 'primary', testid: 'install-button' });
-  const redetectButton = button({ label: t('programRedetect'), variant: 'secondary', testid: 'redetect-button' });
+  const redetectButton = button({ label: t('programRedetect'), iconName: 'restart', variant: 'secondary', testid: 'redetect-button' });
   const manualLink = h('a', {
     class: 'manual-link',
     href: MANUAL_URL,
@@ -187,7 +233,7 @@ export function createDiagnosticsRoom(ctx) {
   const programActions = h('div', { class: 'program-actions' }, installButton, redetectButton, manualLink);
 
   const programPanel = h('section', { class: 'panel' },
-    h('h3', { class: 'panel-title' }, t('programTitle')),
+    panelHead('diagProgram', t('programTitle')),
     h('div', { class: 'program-head' }, h('span', { class: 'program-dot', 'aria-hidden': 'true' }), programStatus),
     programDetail,
     programExtra,
@@ -227,19 +273,22 @@ export function createDiagnosticsRoom(ctx) {
   /* Recent connections ---------------------------------------------------- */
   const connectionsSlot = h('div', { class: 'table-slot' });
   const connectionsPanel = h('section', { class: 'panel' },
-    h('h3', { class: 'panel-title' }, t('connectionsTitle')),
+    panelHead('diagConnections', t('connectionsTitle')),
     connectionsSlot);
 
   /* Refusals -------------------------------------------------------------- */
   const refusalsSlot = h('div', { class: 'table-slot' });
   const refusalsPanel = h('section', { class: 'panel' },
-    h('h3', { class: 'panel-title' }, t('refusalsTitle')),
+    panelHead('diagRefusals', t('refusalsTitle')),
     refusalsSlot);
 
   /* Log ------------------------------------------------------------------- */
   const logText = h('pre', { class: 'log-text' });
   const logDetails = h('details', { class: 'panel log-panel' },
-    h('summary', { class: 'log-summary' }, t('logTitle')),
+    h('summary', { class: 'log-summary' },
+      h('span', { class: 'panel-icon', 'aria-hidden': 'true' }, icon('diagLog')),
+      h('span', { class: 'panel-title' }, t('logTitle')),
+      h('span', { class: 'log-chevron', 'aria-hidden': 'true' }, icon('chevron'))),
     h('p', { class: 'field-hint' }, t('logHint')),
     logText);
 
@@ -360,7 +409,7 @@ export function createDiagnosticsRoom(ctx) {
       : installed
         ? t('programReinstall')
         : t('programInstall');
-    setText(installButton, installBusy ? t('programInstalling') : installLabel);
+    setButtonLabel(installButton, installBusy ? t('programInstalling') : installLabel);
     setDisabled(redetectButton, installBusy || checking);
     if (typeof installer.manualUrl === 'string' && installer.manualUrl !== '' && manualLink.href !== installer.manualUrl) {
       manualLink.href = installer.manualUrl;

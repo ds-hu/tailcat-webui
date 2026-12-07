@@ -14,13 +14,19 @@
   <div class="app">
     <header class="topbar" role="banner">
       <a class="brand" href="#overview">
-        <img class="brand-mark" src="/icon.png" alt="" width="28" height="28" decoding="async">
+        <span class="brand-frame">
+          <img class="brand-mark" src="/icon.png" alt="" width="28" height="28" decoding="async">
+        </span>
         <h1 class="brand-name">tailcat webui</h1>
+        <span class="brand-constellation" id="brand-constellation" aria-hidden="true"></span>
       </a>
       <div class="topbar-actions" id="topbar-actions"></div>
     </header>
     <div class="app-main">
-      <nav class="room-rail" id="room-rail" role="tablist" aria-label="房间"></nav>
+      <aside class="rail-column">
+        <nav class="room-rail" id="room-rail" role="tablist" aria-label="房间"></nav>
+        <div class="rail-emblem" id="rail-emblem" aria-hidden="true"></div>
+      </aside>
       <main class="content" id="content"></main>
     </div>
   </div>

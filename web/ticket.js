@@ -1,6 +1,6 @@
 /**
- * The pairing ticket: the address (masked by default), the client command, the
- * local URL, and the QR code behind the perforation on the stub.
+ * The pairing ticket: the address (masked by default), the QR tray, the client
+ * command, the local URL, and the stamped stub with seal, port and barcode.
  *
  * The ticket owns only its own two toggles (show address, show QR); everything
  * else is derived from the snapshot on every update.
@@ -8,7 +8,13 @@
 
 import {
   h,
+  icon,
+  dotGrid,
+  nightStar,
+  ticketConstellation,
   button,
+  setButtonLabel,
+  setButtonIcon,
   copyButton,
   codeBlock,
   catSeal,
@@ -39,6 +45,12 @@ export function createTicket(ctx, ui) {
 
   const titleId = 'ticket-title';
   const title = h('h2', { class: 'ticket-title', id: titleId }, t('ticketTitle'));
+  const head = h('div', { class: 'ticket-head' },
+    h('div', { class: 'ticket-title-group' },
+      h('span', { class: 'ticket-title-star', 'aria-hidden': 'true' }, nightStar(13)),
+      title),
+    ticketConstellation());
+
   const addressEl = h('code', {
     class: 'ticket-address',
     'data-testid': 'ticket-address',
@@ -46,6 +58,7 @@ export function createTicket(ctx, ui) {
   });
   const showButton = button({
     label: t('ticketShowAddress'),
+    iconName: 'eye',
     variant: 'ghost',
     testid: 'ticket-show-address',
     onClick: () => {
@@ -54,26 +67,54 @@ export function createTicket(ctx, ui) {
     },
   });
   const copySlot = h('span', { class: 'ticket-action-slot' });
-  const addressRow = h('div', { class: 'ticket-address-row' },
-    addressEl,
-    h('div', { class: 'ticket-address-actions' }, showButton, copySlot));
+  const addressWell = h('div', { class: 'ticket-address-well' },
+    h('div', { class: 'ticket-address-row' },
+      addressEl,
+      h('div', { class: 'ticket-address-actions' }, showButton, copySlot)));
   const credentialHint = h('p', { class: 'ticket-hint' }, t('ticketCredentialHint'));
+
+  const qrToggleLabel = h('span', { class: 'ticket-qr-toggle-text' }, t('qrShow'));
+  const qrButton = h('button', {
+    type: 'button',
+    class: 'ticket-qr-toggle',
+    'data-testid': 'ticket-show-qr',
+    'aria-expanded': 'false',
+    'aria-controls': 'ticket-qr-panel',
+    onClick: () => {
+      ui.showQr = !ui.showQr;
+      update(ctx.state());
+    },
+  },
+    h('span', { class: 'btn-icon', 'aria-hidden': 'true' }, icon('qr')),
+    qrToggleLabel,
+    h('span', { class: 'ticket-qr-chevron', 'aria-hidden': 'true' }, icon('chevron')));
+
+  const qrCaption = h('p', { class: 'ticket-qr-caption' }, t('qrCaption'));
+  const qrFailure = h('p', { class: 'ticket-qr-failure', hidden: true }, t('qrFailed'));
+  const qrCustomNote = h('p', { class: 'ticket-qr-note', hidden: true }, t('customMapNote'));
+  const qrBoardSlot = h('div', { class: 'ticket-qr-board-slot' });
+  const qrPanel = h('div', { class: 'ticket-qr', id: 'ticket-qr-panel', hidden: true },
+    qrBoardSlot,
+    h('div', { class: 'ticket-qr-copy' }, qrCaption, qrFailure, qrCustomNote));
 
   const commandSlot = h('div', { class: 'ticket-code-slot' });
   const localUrlEl = h('code', { class: 'ticket-address ticket-local-url', 'data-testid': 'ticket-local-url' });
   const localCopySlot = h('span', { class: 'ticket-action-slot' });
   const localLink = h('a', {
-    class: 'ticket-link',
+    class: 'btn btn-ghost ticket-open-link',
     href: '#',
     target: '_blank',
     rel: 'noopener noreferrer',
     'data-testid': 'ticket-open-local',
-  }, t('openLocal'));
-  const localRow = h('div', { class: 'ticket-local-row' }, localUrlEl, localCopySlot);
+  },
+    h('span', null, t('openLocal')),
+    h('span', { class: 'btn-icon', 'aria-hidden': 'true' }, icon('external')));
+  const localRow = h('div', { class: 'ticket-local-box' },
+    localUrlEl,
+    h('div', { class: 'ticket-local-actions' }, localCopySlot, localLink));
   const localSection = h('div', { class: 'ticket-section', hidden: true },
     h('p', { class: 'ticket-label' }, t('localAddress')),
-    localRow,
-    localLink);
+    localRow);
 
   const emptyCta = button({
     label: t('ticketEmptyAction'),
@@ -89,9 +130,11 @@ export function createTicket(ctx, ui) {
     emptyCta);
 
   const main = h('div', { class: 'ticket-main' },
-    title,
-    addressRow,
+    head,
+    addressWell,
     credentialHint,
+    qrButton,
+    qrPanel,
     h('div', { class: 'ticket-divider', 'aria-hidden': 'true' }),
     h('p', { class: 'ticket-label' }, t('clientRun')),
     commandSlot,
@@ -99,26 +142,18 @@ export function createTicket(ctx, ui) {
     localSection,
     emptyRow);
 
-  const qrButton = button({
-    label: t('qrShow'),
-    variant: 'ghost',
-    testid: 'ticket-show-qr',
-    onClick: () => {
-      ui.showQr = !ui.showQr;
-      update(ctx.state());
-    },
-  });
-  const qrCaption = h('p', { class: 'ticket-qr-caption' }, t('qrCaption'));
-  const qrFailure = h('p', { class: 'ticket-qr-failure', hidden: true }, t('qrFailed'));
-  const qrBoardSlot = h('div', { class: 'ticket-qr-board-slot' });
-  const qrPanel = h('div', { class: 'ticket-qr', id: 'ticket-qr-panel', hidden: true }, qrBoardSlot, qrCaption, qrFailure);
-  qrButton.setAttribute('aria-controls', qrPanel.id);
+  const portEl = h('span', { class: 'ticket-port' }, '#—');
   const stub = h('aside', { class: 'ticket-stub' },
     h('div', { class: 'ticket-stub-row' },
-      catSeal(56),
-      h('span', { class: 'ticket-wordmark', 'aria-hidden': 'true' }, t('sealWordmark'))),
-    qrButton,
-    qrPanel);
+      catSeal(),
+      h('div', { class: 'ticket-stub-meta' },
+        h('div', { class: 'ticket-wordmark-row', 'aria-hidden': 'true' },
+          h('span', { class: 'ticket-wordmark-dot' }),
+          h('span', { class: 'ticket-wordmark' }, t('sealWordmark')),
+          h('span', { class: 'ticket-wordmark-dot' })),
+        portEl,
+        h('span', { class: 'ticket-stub-dots', 'aria-hidden': 'true' }, dotGrid(14)))),
+    h('span', { class: 'ticket-barcode', 'aria-hidden': 'true' }));
 
   const footnote = h('p', { class: 'ticket-footnote', hidden: true }, t('customMapNote'));
 
@@ -150,13 +185,16 @@ export function createTicket(ctx, ui) {
       addressEl.classList.remove('is-empty-copy');
     }
     showButton.hidden = empty;
-    setText(showButton, ui.showAddress ? t('ticketHideAddress') : t('ticketShowAddress'));
+    setButtonLabel(showButton, ui.showAddress ? t('ticketHideAddress') : t('ticketShowAddress'));
+    setButtonIcon(showButton, ui.showAddress ? 'eyeOff' : 'eye');
     showButton.setAttribute('aria-pressed', ui.showAddress ? 'true' : 'false');
     setDisabled(showButton, empty);
     setHidden(credentialHint, empty);
 
     syncSignature(copySlot, empty ? 'empty' : address, () => {
-      if (empty) return [h('button', { type: 'button', class: 'btn btn-ghost', disabled: true, 'aria-label': t('copy') }, t('copy'))];
+      if (empty) {
+        return [button({ label: t('copy'), iconName: 'copy', variant: 'ghost', disabled: true })];
+      }
       return [copyButton({
         text: address,
         t,
@@ -188,9 +226,13 @@ export function createTicket(ctx, ui) {
       })]);
     }
 
+    const stubPort = pairing && Number.isFinite(Number(pairing.port)) ? `#${pairing.port}` : '#—';
+    setText(portEl, stubPort);
+
+    const footnoteVisible = !empty && relay.custom === true && relay.needsClientMap === true;
     setHidden(emptyRow, !(empty && !targets));
     setDisabled(qrButton, empty);
-    setText(qrButton, ui.showQr ? t('qrHide') : t('qrShow'));
+    setText(qrToggleLabel, ui.showQr ? t('qrHide') : t('qrShow'));
     qrButton.setAttribute('aria-expanded', ui.showQr && !empty ? 'true' : 'false');
     setHidden(qrPanel, empty || !ui.showQr);
     setClass(el, 'is-qr-open', !empty && ui.showQr);
@@ -200,9 +242,9 @@ export function createTicket(ctx, ui) {
       syncSignature(qrBoardSlot, board ? `qr:${pairing.address}:${matrix.size}` : 'none', () => (board ? [board] : []));
       setHidden(qrCaption, !board);
       setHidden(qrFailure, Boolean(board));
+      setHidden(qrCustomNote, !footnoteVisible);
     }
 
-    const footnoteVisible = !empty && relay.custom === true && relay.needsClientMap === true;
     setHidden(footnote, !footnoteVisible);
     setClass(el, 'has-footnote', footnoteVisible);
   }

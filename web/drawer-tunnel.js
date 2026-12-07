@@ -160,6 +160,7 @@ export function createTunnelDrawer(ctx) {
 
   const addButton = button({
     label: t('tunnelMappingAdd'),
+    iconName: 'plus',
     variant: 'secondary',
     testid: 'tunnel-mapping-add',
     onClick: () => {

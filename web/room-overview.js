@@ -1,16 +1,19 @@
 /**
  * Room: overview.
  *
- * The three motifs live here: the status word with its fact sentence, the
- * tunnel line drawn from the cat's tail, and the pairing ticket. The page also
- * explains the connection in three steps and is the only place the
- * post-quantum callout appears.
+ * The motifs live here: the status word with its fact sentence, the tunnel
+ * line drawn from the cat's tail through a relay waypoint, the pairing ticket,
+ * the post-quantum callout, the three onboarding steps, and the quiet keeper
+ * card at the end.
  */
 
 import {
   h,
   button,
+  setButtonLabel,
   icon,
+  nightStar,
+  pqWatermark,
   pill,
   alertBox,
   fromMarkup,
@@ -22,8 +25,6 @@ import {
   syncSignature,
   pixelCat,
   ribbonBow,
-  CAT_FACE_PATH,
-  CAT_EYES_PATH,
 } from './components.js';
 import { createTicket } from './ticket.js';
 import {
@@ -39,94 +40,97 @@ import {
 } from './format.js';
 
 /**
- * Build the tunnel line. The wire itself is one stretched SVG; the cat and the
- * client device are fixed-size drawings at the ends so a wide window does not
- * flatten them.
+ * Build the tunnel line: a seated cat on the left, its tail curving into a
+ * sinuous wire through a relay waypoint diamond, and the client display on the
+ * right. The cat, beacon and device keep fixed aspect ratios while only the
+ * middle curve stretches.
  * @param {Function} t - translator.
- * @returns {{ el: HTMLElement, update: (phase: string) => void }} tunnel line.
+ * @returns {{ el: HTMLElement, update: (phase: string) => void, dispose: () => void }} tunnel line.
  */
 function createTunnelLine(t) {
   const ns = 'http://www.w3.org/2000/svg';
-  const clipId = 'tw-tunnel-reveal';
 
-  const cat = fromMarkup(`<svg class="tunnel-cat" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  const cat = fromMarkup(`<svg class="tunnel-cat" width="46" height="54" viewBox="0 0 46 54" aria-hidden="true" focusable="false">
     <g fill="currentColor">
-      <path d="M38 49c7 1.5 12-2 15-6 1.6-1.8 2.6-4 3-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-      <path d="M20 62c-3-7-4-15-2-22 1.2-4.6 3.4-8.2 6.4-10.6h15.2c3 2.4 5.2 6 6.4 10.6 2 7 1 15-2 22H20Z"/>
-      <g transform="translate(21 10) scale(0.62)">
-        <path fill="currentColor" fill-rule="evenodd" d="${CAT_FACE_PATH} ${CAT_EYES_PATH}"/>
-      </g>
+      <path d="M18 16.5 15.8 7.8 23.4 11.6Z"/>
+      <path d="M34 16.5 36.2 7.8 28.6 11.6Z"/>
+      <path d="M17.2 27.6c-3.1 4.1-4.8 9-4.8 13.7 0 2.5 1.7 4 4.2 4h18.8c2.5 0 4.2-1.5 4.2-4 0-4.7-1.7-9.6-4.8-13.7Z"/>
     </g>
+    <g fill="var(--tw-ribbon)" opacity=".92">
+      <path d="M18.3 14.3 17 9.9l4.2 2.2Z"/>
+      <path d="M33.7 14.3 35 9.9l-4.2 2.2Z"/>
+    </g>
+    <circle cx="26" cy="21" r="8.6" fill="currentColor" stroke="var(--tw-surface)" stroke-width="2"/>
+    <circle cx="22.8" cy="20.4" r="1.1" fill="var(--tw-surface)"/>
+    <circle cx="29.2" cy="20.4" r="1.1" fill="var(--tw-surface)"/>
+    <rect x="25.1" y="22.2" width="1.8" height="1.1" rx=".4" fill="var(--tw-ribbon)"/>
+    <circle cx="26" cy="29.5" r="1.4" fill="var(--tw-accent-fill)"/>
+    <path class="tunnel-wire-path" d="M37 40.4c3.9 0 4.2-8.4 9-8.4"/>
   </svg>`);
 
-  const device = fromMarkup(`<svg class="tunnel-device" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
-    <rect x="0.75" y="0.75" width="16.5" height="8" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
-    <path d="M4.5 11h9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  const wireSvg = document.createElementNS(ns, 'svg');
+  wireSvg.setAttribute('class', 'tunnel-wire');
+  wireSvg.setAttribute('viewBox', '0 0 600 54');
+  wireSvg.setAttribute('preserveAspectRatio', 'none');
+  wireSvg.setAttribute('aria-hidden', 'true');
+  const wireGroup = document.createElementNS(ns, 'g');
+  wireGroup.setAttribute('class', 'tunnel-line-group');
+  wireSvg.append(wireGroup);
+
+  const beacon = fromMarkup(`<svg class="tunnel-beacon" width="48" height="22" viewBox="0 0 48 22" aria-hidden="true" focusable="false">
+    <path d="M7.5 8 8.3 10.2 10.5 11 8.3 11.8 7.5 14 6.7 11.8 4.5 11 6.7 10.2Z" fill="var(--tw-accent-fill)" opacity=".75"/>
+    <path d="M40.5 8 41.3 10.2 43.5 11 41.3 11.8 40.5 14 39.7 11.8 37.5 11 39.7 10.2Z" fill="var(--tw-accent-fill)" opacity=".75"/>
+    <path class="tunnel-beacon-shell" d="M24 4.2 30.8 11 24 17.8 17.2 11Z" fill="var(--tw-surface)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle class="tunnel-beacon-core" cx="24" cy="11" r="2.2" fill="currentColor"/>
+    <path class="tunnel-beacon-cut" d="M21.8 8.8 26.2 13.2M26.2 8.8 21.8 13.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
   </svg>`);
 
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('class', 'tunnel-wire');
-  svg.setAttribute('viewBox', '0 0 720 64');
-  svg.setAttribute('preserveAspectRatio', 'none');
-  svg.setAttribute('aria-hidden', 'true');
-  const defs = document.createElementNS(ns, 'defs');
-  const clip = document.createElementNS(ns, 'clipPath');
-  clip.setAttribute('id', clipId);
-  const reveal = document.createElementNS(ns, 'rect');
-  reveal.setAttribute('x', '0');
-  reveal.setAttribute('y', '0');
-  reveal.setAttribute('height', '64');
-  reveal.setAttribute('width', '720');
-  clip.append(reveal);
-  defs.append(clip);
-  svg.append(defs);
-  const group = document.createElementNS(ns, 'g');
-  group.setAttribute('class', 'tunnel-line-group');
-  group.setAttribute('clip-path', `url(#${clipId})`);
-  svg.append(group);
+  const wireSeg = h('div', { class: 'tunnel-wire-seg', 'aria-hidden': 'true' }, wireSvg, beacon);
+
+  const device = fromMarkup(`<svg class="tunnel-device" width="36" height="54" viewBox="0 0 36 54" aria-hidden="true" focusable="false">
+    <path class="tunnel-wire-path" d="M0 32H6"/>
+    <rect x="6" y="23" width="25" height="17" rx="3.5" fill="var(--tw-surface)" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M9.5 27.5h18" stroke="currentColor" stroke-width="1" opacity=".32" stroke-linecap="round"/>
+    <circle class="tunnel-device-led" cx="18.5" cy="33.5" r="2.2" fill="currentColor"/>
+    <path d="M13 40v3.5h11V40M10.5 43.5h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`);
 
   const labels = h('div', { class: 'tunnel-labels', 'aria-hidden': 'true' },
-    h('span', null, t('wireLocal')),
-    h('span', null, t('wireClient')));
+    h('span', { class: 'tunnel-label-item' },
+      h('span', { class: 'tunnel-label-dot' }),
+      h('span', null, t('wireLocal'))),
+    h('span', { class: 'tunnel-label-item' },
+      h('span', null, t('wireClient')),
+      h('span', { class: 'tunnel-label-dot' })));
 
   const el = h('div', { class: 'tunnel', 'data-wire': 'stopped' },
-    h('div', { class: 'tunnel-stage' }, cat, svg, device),
-    labels);
+    h('div', { class: 'tunnel-frame' },
+      h('div', { class: 'tunnel-stage' }, cat, wireSeg, device),
+      labels));
 
-  let drawn = false;
-  let raf = 0;
   let signature = '';
 
   function paint(next) {
     const shape = next === 'error' ? 'error' : 'line';
-    if (shape !== signature) {
-      signature = shape;
-      const paths = shape === 'error' ? ['M0 40 H322', 'M328 40 H720'] : ['M0 40 H720'];
-      group.replaceChildren(...paths.map((d) => {
-        const path = document.createElementNS(ns, 'path');
-        path.setAttribute('d', d);
-        return path;
-      }));
+    if (shape === signature) return;
+    signature = shape;
+    const paths = shape === 'error'
+      ? [
+          'M0 32C44 32 72 29.8 128 29.8S212 34.2 276 32',
+          'M324 32C388 29.8 424 34.2 472 34.2S556 32 600 32',
+        ]
+      : ['M0 32C40 32 58 29.8 98 29.8S156 34.2 196 34.2S254 30.2 288 32C322 33.8 364 29.8 404 29.8S462 34.2 502 34.2S560 32 600 32'];
+    const nodes = [];
+    for (const d of paths) {
+      const glow = document.createElementNS(ns, 'path');
+      glow.setAttribute('class', 'tunnel-wire-glow');
+      glow.setAttribute('d', d);
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('class', 'tunnel-wire-path');
+      path.setAttribute('d', d);
+      nodes.push(glow, path);
     }
-  }
-
-  function drawIn() {
-    if (drawn) return;
-    drawn = true;
-    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
-      reveal.setAttribute('width', '720');
-      return;
-    }
-    const start = typeof performance !== 'undefined' ? performance.now() : Date.now();
-    const step = (now) => {
-      const progress = Math.min(1, (now - start) / 700);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      reveal.setAttribute('width', String(720 * eased));
-      if (progress < 1) raf = requestAnimationFrame(step);
-      else raf = 0;
-    };
-    raf = requestAnimationFrame(step);
+    wireGroup.replaceChildren(...nodes);
   }
 
   return {
@@ -141,18 +145,14 @@ function createTunnelLine(t) {
       else if (phase === 'error') wire = 'error';
       el.setAttribute('data-wire', wire);
       paint(phase);
-      drawIn();
     },
-    dispose() {
-      if (raf !== 0) cancelAnimationFrame(raf);
-      raf = 0;
-    },
+    dispose() {},
   };
 }
 
 /**
  * @param {object} ctx - shell context.
- * @returns {{ el: HTMLElement, update: (state: object | null) => void }} room.
+ * @returns {{ el: HTMLElement, update: (state: object | null) => void, dispose: () => void }} room.
  */
 export function createOverviewRoom(ctx) {
   const t = ctx.t;
@@ -185,18 +185,18 @@ export function createOverviewRoom(ctx) {
   /* Hero ------------------------------------------------------------------ */
   const statusWord = h('h2', { class: 'hero-status', 'data-testid': 'status-phase' });
   const statusDot = h('span', { class: 'hero-dot', 'aria-hidden': 'true' });
-  const pqPill = pill(t('pqPill'), 'pq');
+  const pqPill = pill(t('pqPill'), 'pq', 'postquantum');
   setHidden(pqPill, true);
   const fact = h('p', { class: 'hero-fact' });
   const live = h('span', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
 
-  const stopButton = button({ label: t('heroStop'), testid: 'hero-stop', onClick: () => void run('stop', 'noticeStopped') });
-  const restartButton = button({ label: t('heroRestart'), testid: 'hero-restart', onClick: () => void run('restart', 'noticeRestarted') });
-  const rotateButton = button({ label: t('heroRotate'), variant: 'ghost', testid: 'hero-rotate', onClick: armOrRotate });
+  const stopButton = button({ label: t('heroStop'), iconName: 'stop', testid: 'hero-stop', onClick: () => void run('stop', 'noticeStopped') });
+  const restartButton = button({ label: t('heroRestart'), iconName: 'restart', testid: 'hero-restart', onClick: () => void run('restart', 'noticeRestarted') });
+  const rotateButton = button({ label: t('heroRotate'), iconName: 'rotate', variant: 'ghost', testid: 'hero-rotate', onClick: armOrRotate });
   const rotateCancel = button({ label: t('cancel'), variant: 'ghost', hidden: true, testid: 'hero-rotate-cancel', onClick: disarmRotate });
 
-  const startButton = button({ label: t('heroStart'), variant: 'primary', testid: 'hero-start', onClick: () => void run('start', 'noticeStarted') });
-  const refreshButton = button({ label: t('refresh'), variant: 'ghost', testid: 'hero-refresh', onClick: () => void ctx.refresh() });
+  const startButton = button({ label: t('heroStart'), iconName: 'play', variant: 'primary', testid: 'hero-start', onClick: () => void run('start', 'noticeStarted') });
+  const refreshButton = button({ label: t('refresh'), iconName: 'restart', variant: 'ghost', testid: 'hero-refresh', onClick: () => void ctx.refresh() });
 
   const runningActions = h('div', { class: 'hero-actions', hidden: true }, stopButton, restartButton, rotateButton, rotateCancel);
   const idleActions = h('div', { class: 'hero-actions', hidden: true }, startButton, refreshButton);
@@ -212,13 +212,14 @@ export function createOverviewRoom(ctx) {
 
   /* Post-quantum callout -------------------------------------------------- */
   const pqCallout = h('section', { class: 'pq-callout', 'data-testid': 'pq-warning' },
+    pqWatermark(),
     h('span', { class: 'pq-callout-icon', 'aria-hidden': 'true' }, icon('postquantum')),
     h('div', { class: 'pq-callout-body' },
       h('h2', { class: 'pq-callout-title' }, t('pqTitle')),
       h('p', { class: 'pq-callout-text' }, t('pqBody')),
       button({
         label: t('pqAction'),
-        variant: 'ghost',
+        variant: 'pq',
         testid: 'pq-action',
         onClick: () => {
           ctx.goRoom('settings');
@@ -230,9 +231,13 @@ export function createOverviewRoom(ctx) {
   const stepCommandSlot = h('div', { class: 'step-code' });
   const stepLocalSlot = h('div', { class: 'step-code' });
   const steps = h('section', { class: 'steps' },
-    h('h2', { class: 'steps-title' }, t('stepsTitle')),
+    h('div', { class: 'steps-head' },
+      h('span', { class: 'steps-star', 'aria-hidden': 'true' }, nightStar(13)),
+      h('h2', { class: 'steps-title' }, t('stepsTitle')),
+      h('span', { class: 'steps-rule', 'aria-hidden': 'true' })),
     h('div', { class: 'steps-grid' },
       h('article', { class: 'step' },
+        h('span', { class: 'step-index', 'aria-hidden': 'true' }, '01'),
         h('span', { class: 'step-num', 'aria-hidden': 'true' }, '1'),
         h('div', { class: 'step-body' },
           h('h3', { class: 'step-title' }, t('step1Title')),
@@ -242,22 +247,35 @@ export function createOverviewRoom(ctx) {
             href: 'https://github.com/tailscale/tailcat#install',
             target: '_blank',
             rel: 'noopener noreferrer',
-          }, t('step1Link')))),
+          },
+            h('span', null, t('step1Link')),
+            h('span', { class: 'btn-icon', 'aria-hidden': 'true' }, icon('external'))))),
       h('article', { class: 'step' },
+        h('span', { class: 'step-index', 'aria-hidden': 'true' }, '02'),
         h('span', { class: 'step-num', 'aria-hidden': 'true' }, '2'),
         h('div', { class: 'step-body' },
           h('h3', { class: 'step-title' }, t('step2Title')),
           h('p', { class: 'step-text' }, t('step2Body')),
           stepCommandSlot)),
       h('article', { class: 'step' },
+        h('span', { class: 'step-index', 'aria-hidden': 'true' }, '03'),
         h('span', { class: 'step-num', 'aria-hidden': 'true' }, '3'),
         h('div', { class: 'step-body' },
           h('h3', { class: 'step-title' }, t('step3Title')),
           h('p', { class: 'step-text' }, t('step3Body')),
           stepLocalSlot))));
 
-  /* Keeper card ------------------------------------------------------------- */
+  /* Keeper card ----------------------------------------------------------- */
+  const keeperStars = fromMarkup(`<svg class="keeper-stars" width="120" height="44" viewBox="0 0 120 44" aria-hidden="true" focusable="false">
+    <path d="M24 8 25.2 12.8 30 14 25.2 15.2 24 20 22.8 15.2 18 14 22.8 12.8Z" fill="var(--tw-accent-fill)" opacity=".36"/>
+    <path d="M76 22 76.9 25.1 80 26 76.9 26.9 76 30 75.1 26.9 72 26 75.1 25.1Z" fill="var(--tw-ribbon)" opacity=".45"/>
+    <circle cx="52" cy="11" r="1.4" fill="var(--tw-accent-fill)" opacity=".35"/>
+    <circle cx="102" cy="12" r="1.2" fill="var(--tw-ribbon)" opacity=".45"/>
+    <circle cx="92" cy="34" r="1.1" fill="var(--tw-accent-fill)" opacity=".3"/>
+  </svg>`);
+
   const keeperArt = h('div', { class: 'keeper-art' },
+    h('span', { class: 'keeper-halo', 'aria-hidden': 'true' }),
     h('img', {
       class: 'keeper-portrait',
       src: '/assets/portrait.jpg',
@@ -268,13 +286,20 @@ export function createOverviewRoom(ctx) {
       decoding: 'async',
     }),
     ribbonBow(30));
+
   const keeper = h('section', { class: 'keeper', 'data-testid': 'keeper', 'aria-labelledby': 'keeper-title' },
+    keeperStars,
     keeperArt,
     h('div', { class: 'keeper-copy' },
-      h('h2', { class: 'keeper-title', id: 'keeper-title' }, pixelCat(18), t('keeperTitle')),
+      h('h2', { class: 'keeper-title', id: 'keeper-title' },
+        h('span', { class: 'keeper-badge', 'aria-hidden': 'true' }, pixelCat(18)),
+        h('span', null, t('keeperTitle')),
+        h('span', { class: 'keeper-title-star', 'aria-hidden': 'true' }, nightStar(12))),
       h('p', { class: 'keeper-text' }, t('keeperBody')),
       h('p', { class: 'keeper-credit' }, t('keeperCredit'))),
-    h('div', { class: 'keeper-plush', 'aria-hidden': 'true' }, pixelCat(56)));
+    h('div', { class: 'keeper-plush', 'aria-hidden': 'true' },
+      h('span', { class: 'keeper-plush-ring' }),
+      pixelCat(48)));
 
   const el = h('section', {
     class: 'room',
@@ -381,16 +406,16 @@ export function createOverviewRoom(ctx) {
     setDisabled(restartButton, busy);
     setDisabled(startButton, busy);
     setDisabled(refreshButton, busy);
-    setText(stopButton, ctx.busy() === 'stop' ? t('busyStop') : t('heroStop'));
-    setText(restartButton, ctx.busy() === 'restart' ? t('busyRestart') : t('heroRestart'));
-    setText(startButton, ctx.busy() === 'start' ? t('busyStart') : t('heroStart'));
+    setButtonLabel(stopButton, ctx.busy() === 'stop' ? t('busyStop') : t('heroStop'));
+    setButtonLabel(restartButton, ctx.busy() === 'restart' ? t('busyRestart') : t('heroRestart'));
+    setButtonLabel(startButton, ctx.busy() === 'start' ? t('busyStart') : t('heroStart'));
 
     const ephemeral = settings.addressMode === 'ephemeral';
     if (ephemeral) disarmRotate();
     setHidden(rotateNote, !ui.rotateArmed);
     setHidden(rotateCancel, !ui.rotateArmed);
     setDisabled(rotateButton, busy || ephemeral);
-    setText(rotateButton, ctx.busy() === 'rotate' ? t('busyRotate') : ui.rotateArmed ? t('heroRotateConfirm') : t('heroRotate'));
+    setButtonLabel(rotateButton, ctx.busy() === 'rotate' ? t('busyRotate') : ui.rotateArmed ? t('heroRotateConfirm') : t('heroRotate'));
     setClass(rotateButton, 'is-armed', ui.rotateArmed);
     const rotateTitle = ephemeral ? t('rotateEphemeral') : '';
     if (rotateButton.title !== rotateTitle) rotateButton.title = rotateTitle;

@@ -13,10 +13,10 @@ import {
   textInput,
   selectControl,
   button,
+  setButtonLabel,
   setValue,
   setSelect,
   setDisabled,
-  setText,
   setHidden,
   setClass,
   setOverride,
@@ -97,6 +97,7 @@ export function createAddressDrawer(ctx) {
 
   const rotateButton = button({
     label: t('addressRotate'),
+    iconName: 'rotate',
     variant: 'secondary',
     testid: 'address-rotate',
     onClick: () => {
@@ -241,7 +242,7 @@ export function createAddressDrawer(ctx) {
     setHidden(rotateNote, !local.armed);
     setHidden(cancelButton, !local.armed);
     setDisabled(rotateButton, ephemeral || busy);
-    setText(rotateButton, ctx.busy() === 'rotate' ? t('addressRotateBusy') : local.armed ? t('addressRotateConfirm') : t('addressRotate'));
+    setButtonLabel(rotateButton, ctx.busy() === 'rotate' ? t('addressRotateBusy') : local.armed ? t('addressRotateConfirm') : t('addressRotate'));
     setClass(rotateButton, 'btn-danger', local.armed);
     setClass(rotateButton, 'is-armed', local.armed);
 

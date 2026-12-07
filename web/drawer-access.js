@@ -14,6 +14,7 @@ import {
   textareaControl,
   switchControl,
   button,
+  setButtonLabel,
   codeBlock,
   icon,
   setValue,
@@ -263,7 +264,7 @@ export function createAccessDrawer(ctx) {
       }
     }
     const devicesBusy = ctx.busy() === 'devices';
-    devicesSaveButton.textContent = devicesBusy ? t('saving') : t('accessDevicesSave');
+    setButtonLabel(devicesSaveButton, devicesBusy ? t('saving') : t('accessDevicesSave'));
     setDisabled(devicesSaveButton, !local.devicesDirty || devicesBusy);
     setDisabled(devicesResetButton, !local.devicesDirty || devicesBusy);
     const enforced = devices.enforced === true;

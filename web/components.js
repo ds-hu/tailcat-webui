@@ -30,9 +30,49 @@ const ICONS = {
   caution:
     '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2 14.4 13.4H1.6Z"/><path d="M8 6.2v3.2"/><path d="M8 11.4v.4"/></svg>',
   check:
-    '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.9 8.4 6.4 12 13.1 4.4"/></svg>',
+    '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.9 8.4 6.4 12 13.1 4.4"/></svg>',
   postquantum:
-    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.6 20.1 7.3v9.4L12 21.4 3.9 16.7V7.3Z"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>',
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.4 20.3 7.2v9.6L12 21.6 3.7 16.8V7.2Z"/><path d="M12 2.4V12l8.3 4.8M12 12 3.7 16.8" opacity=".55" stroke-width="1.1"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>',
+  eye: '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><path d="M1.6 8s2.3-4.1 6.4-4.1S14.4 8 14.4 8s-2.3 4.1-6.4 4.1S1.6 8 1.6 8Z"/><circle cx="8" cy="8" r="1.9"/></svg>',
+  eyeOff:
+    '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M1.6 8s2.3-4.1 6.4-4.1S14.4 8 14.4 8s-2.3 4.1-6.4 4.1S1.6 8 1.6 8Z"/><circle cx="8" cy="8" r="1.9"/><path d="M2.5 2.5l11 11"/></svg>',
+  copy: '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="5.5" y="5.5" width="7.8" height="7.8" rx="1.8"/><path d="M10.5 5.5V4a1.1 1.1 0 0 0-1.1-1.1H4A1.1 1.1 0 0 0 2.9 4v5.4A1.1 1.1 0 0 0 4 10.5h1.5" stroke-linecap="round"/></svg>',
+  qr: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="0.9"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="0.9"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="0.9"/><path d="M9.4 9.4h1.9v1.9H9.4zM12 12h1.8v1.8H12zM9.4 12.8h1.3v1.2H9.4z" fill="currentColor" stroke="none"/></svg>',
+  external:
+    '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3H3.9A1.4 1.4 0 0 0 2.5 4.4v7.7a1.4 1.4 0 0 0 1.4 1.4h7.7a1.4 1.4 0 0 0 1.4-1.4V9.8M9.3 2.2h4.5v4.5M13.8 2.2 7.6 8.4"/></svg>',
+  plus: '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>',
+  play: '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><path d="M4.6 3.1a.6.6 0 0 1 .9-.5l7.4 4.9a.6.6 0 0 1 0 1l-7.4 4.9a.6.6 0 0 1-.9-.5V3.1Z"/></svg>',
+  stop: '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><rect x="3.5" y="3.5" width="9" height="9" rx="1.6"/></svg>',
+  restart:
+    '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 7.6A5.2 5.2 0 1 1 11.7 4.2"/><path d="M13.3 2.7v2.9h-2.9"/></svg>',
+  rotate:
+    '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 5.4A5.1 5.1 0 0 1 12.6 4.4M12.8 10.6a5.1 5.1 0 0 1-9.4 1"/><path d="M10.4 4.7h2.6V2.1M5.6 11.3H3v2.6"/></svg>',
+  roomOverview:
+    '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><path d="M8 1.9 9.5 6.5 14.1 8 9.5 9.5 8 14.1 6.5 9.5 1.9 8 6.5 6.5Z"/></svg>',
+  roomSettings:
+    '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5.5" cy="4.5" r="1.4" fill="var(--tw-surface)"/><circle cx="10.5" cy="8" r="1.4" fill="var(--tw-surface)"/><circle cx="6.5" cy="11.5" r="1.4" fill="var(--tw-surface)"/></svg>',
+  roomDiagnostics:
+    '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 8.5h2.7l1.7-4.4 2.8 7.6 1.8-4.7 1.2 1.5h2.2"/></svg>',
+  drawerTunnel:
+    '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="8" r="2.6"/><path d="M8 8h5.5M11.6 8v2.2M13.5 8v1.6"/></svg>',
+  drawerRelay:
+    '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="3.2" cy="8" r="1.7"/><circle cx="12.8" cy="4.2" r="1.7"/><circle cx="12.8" cy="11.8" r="1.7"/><path d="M4.8 7.4 11.2 4.8M4.8 8.6l6.4 2.6" stroke-linecap="round"/></svg>',
+  drawerAddress:
+    '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><circle cx="8" cy="8" r="5.6"/><path d="M10.4 5.6 8.9 9.1 5.6 10.4 7.1 6.9Z"/></svg>',
+  drawerAccess:
+    '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><path d="M8 2.1 13.1 4.2v3.7c0 3-2.1 5-5.1 6-3-1-5.1-3-5.1-6V4.2Z"/><path d="M6.1 8.1 7.4 9.4 10.1 6.6" stroke-linecap="round"/></svg>',
+  drawerAutomation:
+    '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M12.8 6.4A5.1 5.1 0 0 0 3.7 5M3.2 9.6A5.1 5.1 0 0 0 12.3 11"/><path d="M13 3.7v2.8h-2.8M3 12.3V9.5h2.8" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  diagFacts:
+    '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><rect x="2.6" y="2.6" width="10.8" height="10.8" rx="2.4"/><path d="M5.4 6h5.2M5.4 8.4h5.2M5.4 10.8h3.2"/></svg>',
+  diagProgram:
+    '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="3" width="11.6" height="10" rx="2.2"/><path d="M5.1 6.4 7.2 8 5.1 9.6M8.5 9.8h2.6"/></svg>',
+  diagConnections:
+    '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.6h9.6M9.6 3.2 12.1 5.6 9.6 8M13.5 10.4H3.9M6.4 8 3.9 10.4 6.4 12.8"/></svg>',
+  diagRefusals:
+    '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M4.3 11.7 11.7 4.3"/></svg>',
+  diagLog:
+    '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 2.4h6.4l2.8 2.8v8.4H3.4Z"/><path d="M9.8 2.4v2.8h2.8M5.6 8h4.8M5.6 10.6h3.6"/></svg>',
 };
 
 const TEMPLATE = document.createElement('template');
@@ -101,6 +141,71 @@ export function icon(name) {
   return markup ? fromMarkup(markup) : h('span', { 'aria-hidden': 'true' });
 }
 
+/**
+ * The 3x3 Tailcat dot-matrix motif echoing the character's earring and plush.
+ * Decorative only.
+ * @param {number} [size] - rendered width and height in pixels.
+ * @returns {Element} dot grid SVG.
+ */
+export function dotGrid(size = 16) {
+  return fromMarkup(`<svg class="dot-grid" width="${size}" height="${size}" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+    <g fill="currentColor">
+      <circle cx="3.5" cy="3.5" r="1.45" opacity=".72"/>
+      <circle cx="9" cy="3.5" r="1.45"/>
+      <circle cx="14.5" cy="3.5" r="1.45" opacity=".72"/>
+      <circle cx="3.5" cy="9" r="1.45"/>
+      <circle cx="9" cy="9" r="1.65" fill="var(--tw-accent-fill)"/>
+      <circle cx="14.5" cy="9" r="1.45"/>
+      <circle cx="3.5" cy="14.5" r="1.45" opacity=".72"/>
+      <circle cx="9" cy="14.5" r="1.45"/>
+      <circle cx="14.5" cy="14.5" r="1.45" opacity=".72"/>
+    </g>
+  </svg>`);
+}
+
+/**
+ * A quiet four-point star paired with a companion glint. Decorative only.
+ * @param {number} [size] - rendered width and height in pixels.
+ * @returns {Element} star SVG.
+ */
+export function nightStar(size = 14) {
+  return fromMarkup(`<svg class="night-star" width="${size}" height="${size}" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+    <path d="M8 1.5 9.4 6.6 14.5 8 9.4 9.4 8 14.5 6.6 9.4 1.5 8 6.6 6.6Z" fill="currentColor"/>
+    <circle cx="13.2" cy="2.8" r="1" fill="currentColor" opacity=".65"/>
+  </svg>`);
+}
+
+/**
+ * Decorative constellation filigree for the pairing ticket header.
+ * @returns {Element} constellation SVG.
+ */
+export function ticketConstellation() {
+  return fromMarkup(`<svg class="ticket-constellation" width="64" height="16" viewBox="0 0 64 16" aria-hidden="true" focusable="false">
+    <path d="M9.5 4.2A4.2 4.2 0 1 0 13.4 10a3.4 3.4 0 1 1-3.9-5.8Z" fill="currentColor" opacity=".78"/>
+    <path d="M18 8h15" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 3" opacity=".38"/>
+    <path d="M38 3.2 39 7l3.8 1-3.8 1-1 3.8-1-3.8L33.2 8 37 7Z" fill="var(--tw-accent-fill)" opacity=".88"/>
+    <g fill="currentColor" opacity=".62">
+      <circle cx="51" cy="4" r="1.05"/><circle cx="55" cy="4" r="1.05"/><circle cx="59" cy="4" r="1.05"/>
+      <circle cx="51" cy="8" r="1.05"/><circle cx="55" cy="8" r="1.2" fill="var(--tw-accent-fill)" opacity="1"/><circle cx="59" cy="8" r="1.05"/>
+      <circle cx="51" cy="12" r="1.05"/><circle cx="55" cy="12" r="1.05"/><circle cx="59" cy="12" r="1.05"/>
+    </g>
+  </svg>`);
+}
+
+/**
+ * Low-contrast geometric lattice watermark behind the post-quantum callout.
+ * @returns {Element} watermark SVG.
+ */
+export function pqWatermark() {
+  return fromMarkup(`<svg class="pq-watermark" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M60 10 103 35v50L60 110 17 85V35Z"/>
+      <path d="M60 28 88 44v32L60 92 32 76V44Z" opacity=".65"/>
+      <path d="M60 10v100M17 35l86 50M103 35 17 85" opacity=".4"/>
+    </g>
+    <circle cx="60" cy="60" r="3.5" fill="currentColor"/>
+  </svg>`);
+}
 
 /**
  * A small bow, echoing the ribbon in the artwork. Decoration only.
@@ -154,22 +259,22 @@ export function pixelCat(size = 28) {
 }
 
 /**
- * The ticket's round stamp: the artwork portrait inside the amber ring, with a
- * ribbon pinned to its corner. Decorative; the ticket text carries the facts.
- * @param {number} [size] - pixel size.
+ * The ticket's round postmark stamp: a dashed outer gold halo, the artwork
+ * portrait inside a fine ring, and a rose ribbon pinned to its corner.
  * @returns {HTMLElement} seal.
  */
-export function catSeal(size = 56) {
-  return h('span', { class: 'cat-seal', 'aria-hidden': 'true', style: { width: `${size}px`, height: `${size}px` } },
+export function catSeal() {
+  return h('span', { class: 'cat-seal', 'aria-hidden': 'true' },
+    h('span', { class: 'cat-seal-ring' }),
     h('img', {
       class: 'cat-seal-img',
       src: '/assets/portrait.jpg',
       alt: '',
-      width: size,
-      height: size,
+      width: 64,
+      height: 64,
       decoding: 'async',
     }),
-    ribbonBow(Math.max(18, Math.round(size * 0.42))));
+    ribbonBow(22));
 }
 
 /** Field hint ids only need to be unique inside this document. */
@@ -210,20 +315,63 @@ export function setSwitch(el, checked) {
 }
 
 /**
- * @param {{ label: string, variant?: 'primary' | 'secondary' | 'ghost' | 'danger', onClick?: Function, disabled?: boolean, title?: string, testid?: string, busy?: boolean, children?: unknown }} options - button.
+ * @param {{ label: string, variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'pq', iconName?: string, onClick?: Function, disabled?: boolean, title?: string, testid?: string, busy?: boolean, children?: unknown }} options - button.
  * @returns {HTMLButtonElement} button.
  */
 export function button(options) {
-  const { label, variant = 'secondary', onClick, disabled = false, title = '', testid = '', children = null } = options;
+  const {
+    label,
+    variant = 'secondary',
+    iconName = '',
+    onClick,
+    disabled = false,
+    title = '',
+    testid = '',
+    children = null,
+  } = options;
+  let content = children;
+  let iconEl = null;
+  let labelEl = null;
+  if (children === null && iconName) {
+    iconEl = h('span', { class: 'btn-icon', 'aria-hidden': 'true' }, icon(iconName));
+    labelEl = h('span', { class: 'btn-label' }, label);
+    content = [iconEl, labelEl];
+  } else if (children === null) {
+    labelEl = h('span', { class: 'btn-label' }, label);
+    content = labelEl;
+  }
   const el = h('button', {
     type: 'button',
     class: `btn btn-${variant}`,
     disabled,
     ...(title ? { title } : {}),
     ...(testid ? { 'data-testid': testid } : {}),
-  }, children === null ? label : children);
+  }, content);
+  el.iconEl = iconEl;
+  el.labelEl = labelEl;
   if (typeof onClick === 'function') el.addEventListener('click', onClick);
   return el;
+}
+
+/**
+ * Update a button's visible label without clobbering its leading icon.
+ * @param {HTMLButtonElement} el - button created by `button()`.
+ * @param {string} text - next label.
+ */
+export function setButtonLabel(el, text) {
+  const target = el && el.labelEl ? el.labelEl : el;
+  if (target && target.textContent !== text) target.textContent = text;
+}
+
+/**
+ * Swap the decorative leading icon of a button created with `iconName`.
+ * @param {HTMLButtonElement} el - button created by `button()`.
+ * @param {string} iconName - ICONS key.
+ */
+export function setButtonIcon(el, iconName) {
+  if (!el || !el.iconEl || el.iconEl.dataset.icon === iconName) return;
+  el.iconEl.dataset.icon = iconName;
+  el.iconEl.replaceChildren(icon(iconName));
 }
 
 /**
@@ -244,23 +392,24 @@ export function iconButton({ label, onClick, title = '', testid = '', disabled =
 }
 
 /**
- * @param {string} text - button text.
- * @param {string} testid - hook.
+ * @param {{ text: string, t: Function, onResult?: Function, variant?: string, label?: string, testid?: string }} options - copy button.
  * @returns {HTMLButtonElement} copy button that reports its own result.
  */
 export function copyButton({ text, t, onResult, variant = 'ghost', label = '', testid = '' }) {
   const idle = label || t('copy');
-  const el = button({ label: idle, variant, testid });
+  const el = button({ label: idle, iconName: 'copy', variant, testid });
   let timer = null;
   el.addEventListener('click', async () => {
     const ok = await copyText(text);
     if (timer !== null) clearTimeout(timer);
-    el.textContent = ok ? t('copied') : t('copyFailed');
+    setButtonLabel(el, ok ? t('copied') : t('copyFailed'));
+    setButtonIcon(el, ok ? 'check' : 'copy');
     el.classList.toggle('is-copied', ok);
     el.classList.toggle('is-copy-failed', !ok);
     timer = setTimeout(() => {
       timer = null;
-      el.textContent = idle;
+      setButtonLabel(el, idle);
+      setButtonIcon(el, 'copy');
       el.classList.remove('is-copied', 'is-copy-failed');
     }, 1_800);
     if (typeof onResult === 'function') onResult(ok);
@@ -299,7 +448,7 @@ export async function copyText(text) {
 
 /**
  * A field row: label, hint, optional override dot, and the control.
- * @param {{ label: string, hint?: string, override?: string, descriptionId?: string, inline?: boolean, control: Node }} options - field.
+ * @param {{ label: string, hint?: string, override?: string, inline?: boolean, control: Node }} options - field.
  * @returns {HTMLElement} row.
  */
 export function field({ label, hint = '', override = '', inline = false, control }) {
@@ -450,10 +599,13 @@ export function alertBox({ tone = 'info', title = '', children }) {
 /**
  * @param {string} text - pill text.
  * @param {'pq' | 'accent' | 'quiet'} [tone] - colour role.
+ * @param {string} [iconName] - optional leading decorative icon.
  * @returns {HTMLElement} small capsule.
  */
-export function pill(text, tone = 'quiet') {
-  return h('span', { class: `pill pill-${tone}` }, text);
+export function pill(text, tone = 'quiet', iconName = '') {
+  return h('span', { class: `pill pill-${tone}` },
+    iconName ? h('span', { class: 'pill-icon', 'aria-hidden': 'true' }, icon(iconName)) : null,
+    h('span', null, text));
 }
 
 /**

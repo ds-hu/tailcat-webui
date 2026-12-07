@@ -6,7 +6,15 @@
  * only owns the mechanics every drawer shares.
  */
 
-import { h, button, icon, setText, setHidden, setDisabled, setClass } from './components.js';
+import { h, button, setButtonLabel, icon, setText, setHidden, setDisabled, setClass } from './components.js';
+
+const DRAWER_ICONS = {
+  tunnel: 'drawerTunnel',
+  relay: 'drawerRelay',
+  address: 'drawerAddress',
+  access: 'drawerAccess',
+  automation: 'drawerAutomation',
+};
 
 /**
  * @param {{ t: Function, settingsUi: { drawers: Record<string, object> } }} ctx - shell context.
@@ -32,6 +40,7 @@ export function createDrawer(ctx, { id, testid, title }) {
   const titleId = `drawer-title-${id}`;
   const bodyId = `drawer-body-${id}`;
 
+  const drawerIconName = DRAWER_ICONS[id] || '';
   const overrideDot = h('span', {
     class: 'override-dot',
     role: 'img',
@@ -50,6 +59,7 @@ export function createDrawer(ctx, { id, testid, title }) {
     'data-testid': `${testid}-toggle`,
   },
     h('span', { class: 'drawer-heading' },
+      drawerIconName ? h('span', { class: 'drawer-icon', 'aria-hidden': 'true' }, icon(drawerIconName)) : null,
       h('span', { class: 'drawer-title' }, title),
       overrideDot),
     summary,
@@ -168,7 +178,7 @@ export function createDrawer(ctx, { id, testid, title }) {
       setHidden(resetButton, chrome.dirty !== true);
       setDisabled(resetButton, blocked);
       setDisabled(saveButton, blocked);
-      setText(saveButton, chrome.busy ? chrome.busyText || t('saving') : t('save'));
+      setButtonLabel(saveButton, chrome.busy ? chrome.busyText || t('saving') : t('save'));
       saveButton.setAttribute('aria-busy', chrome.busy ? 'true' : 'false');
     },
 
